@@ -10,7 +10,7 @@
 <title>DharaDev — Web Development Agency</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Patrick+Hand&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Patrick+Hand&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script>if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.setAttribute("data-theme","light");}</script>
 <style>
   :root{
@@ -176,7 +176,8 @@
   .mobile-menu a{display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:12px;font-weight:700}
   .mobile-menu a:hover{background:var(--chip)}
   @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-  @media(max-width:880px){
+  @media(max-width:1080px){.nav-links a{padding:9px 10px}}
+  @media(max-width:1020px){
     .nav-links,.nav .btn{display:none}
     #menuBtn{display:grid}
     .nav-actions{margin-left:auto}
@@ -443,6 +444,44 @@
     max-width:calc(100% - 32px);text-align:center}
   .toast.show{transform:translate(-50%,0)}
 
+
+  /* ---------- language button ---------- */
+  .lang-btn{height:42px;padding:0 15px;border-radius:13px;border:1px solid var(--glass-border);background:var(--chip);
+    display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;transition:.25s;backdrop-filter:blur(10px);
+    font-family:"Hind Siliguri",var(--font-b);white-space:nowrap}
+  .lang-btn:hover{transform:translateY(-1px);border-color:var(--teal)}
+  .lang-btn svg{width:17px;height:17px;color:var(--teal);flex:none}
+
+  /* ---------- team ---------- */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .member{padding:32px 28px;transition:transform .35s ease,border-color .35s}
+  .member:hover{transform:translateY(-6px);border-color:rgba(0,217,184,.55)}
+  .member-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
+  .avatar{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;flex:none;
+    font-family:var(--font-d);font-weight:800;font-size:1.55rem;letter-spacing:.02em;color:#fff;
+    box-shadow:0 16px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 22px rgba(0,0,0,.22)}
+  .av-1{background:linear-gradient(140deg,#5b2ee5,#1f7fe0 58%,#00d9b8)}
+  .av-2{background:linear-gradient(140deg,#d92b6b,#f0442e 58%,#f97316)}
+  .av-3{background:linear-gradient(140deg,#f97316,#ffc21c 62%,#b8f34d);color:#3a2403}
+  .member-status{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+    font-size:.74rem;font-weight:800;color:var(--muted);background:var(--chip);border:1px solid var(--glass-border)}
+  .member h3{font-size:1.42rem;margin-bottom:3px}
+  .member-role{color:var(--teal);font-weight:800;font-size:.98rem;margin-bottom:12px}
+  .member-bio{color:var(--muted);font-size:.96rem;font-weight:500;margin-bottom:20px}
+  .member-skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .member-skills li{font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--glass-border)}
+  @media(max-width:920px){.team-grid{grid-template-columns:1fr;max-width:30rem;margin-inline:auto}}
+
+  /* ---------- Bengali typography ---------- */
+  html[lang="bn"]{--font-d:"Hind Siliguri","Segoe UI",system-ui,sans-serif;
+    --font-b:"Hind Siliguri","Segoe UI",system-ui,sans-serif}
+  html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] .contact-copy h3{letter-spacing:0;line-height:1.22}
+  html[lang="bn"] .kicker{letter-spacing:.02em;text-transform:none;font-size:.88rem}
+  html[lang="bn"] .brand-tag{letter-spacing:.06em;text-indent:0;text-transform:none;font-size:.92rem}
+  html[lang="bn"] .work-tag,html[lang="bn"] .pack-badge{letter-spacing:.02em;text-transform:none}
+  html[lang="bn"] .avatar{font-family:var(--font-d)}
+  @media(max-width:420px){.logo{font-size:1.25rem;gap:8px}.lang-btn{padding:0 10px;gap:6px}}
+
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -473,10 +512,15 @@
         <a href="#services">Services</a>
         <a href="#work">Work</a>
         <a href="#process">Process</a>
+        <a href="#team">Team</a>
         <a href="#packages">Packages</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="বাংলায় বদলান">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span id="langLabel">বাংলা</span>
+        </button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode">
           <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
@@ -491,6 +535,7 @@
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#process">Process</a>
+      <a href="#team">Team</a>
       <a href="#packages">Packages</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Start a project →</a>
@@ -782,6 +827,49 @@
     </div>
   </section>
 
+  <!-- TEAM -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">Our Team</span>
+        <h2>The people behind the <span class="grad">code</span></h2>
+        <p>A small, focused team — design, frontend and backend under one roof, so your project moves fast and stays consistent.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member glass reveal">
+          <div class="member-top">
+            <div class="avatar av-1" aria-hidden="true">AI</div>
+            <span class="member-status"><span class="pulse-dot"></span>Available for projects</span>
+          </div>
+          <h3>Ariful Islam</h3>
+          <p class="member-role">Lead Developer</p>
+          <p class="member-bio">Plans the architecture and leads development end to end — turning ideas into fast, reliable products.</p>
+          <ul class="member-skills"><li>React</li><li>Next.js</li><li>Node.js</li><li>TypeScript</li></ul>
+        </article>
+        <article class="member glass reveal d1">
+          <div class="member-top">
+            <div class="avatar av-2" aria-hidden="true">TH</div>
+            <span class="member-status"><span class="pulse-dot"></span>Available for projects</span>
+          </div>
+          <h3>Tanvir Hasan</h3>
+          <p class="member-role">Frontend Developer</p>
+          <p class="member-bio">Crafts the interfaces you see and touch — glass-smooth layouts, motion and 3D details on every screen.</p>
+          <ul class="member-skills"><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li><li>UI / UX</li></ul>
+        </article>
+        <article class="member glass reveal d2">
+          <div class="member-top">
+            <div class="avatar av-3" aria-hidden="true">RI</div>
+            <span class="member-status"><span class="pulse-dot"></span>Available for projects</span>
+          </div>
+          <h3>Rakibul Islam</h3>
+          <p class="member-role">Backend Developer</p>
+          <p class="member-bio">Builds the engine behind the scenes — APIs, data and integrations that keep everything running smoothly.</p>
+          <ul class="member-skills"><li>Node.js</li><li>REST APIs</li><li>Firebase</li><li>Databases</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- PACKAGES -->
   <section id="packages">
     <div class="wrap">
@@ -888,12 +976,12 @@
             <div class="field">
               <label for="fType">Project type</label>
               <select id="fType">
-                <option>Business website</option>
-                <option>E-commerce store</option>
-                <option>Web app / dashboard</option>
-                <option>Landing page</option>
-                <option>Redesign existing site</option>
-                <option>Something else</option>
+                <option value="Business website">Business website</option>
+                <option value="E-commerce store">E-commerce store</option>
+                <option value="Web app / dashboard">Web app / dashboard</option>
+                <option value="Landing page">Landing page</option>
+                <option value="Redesign existing site">Redesign existing site</option>
+                <option value="Something else">Something else</option>
               </select>
             </div>
           </div>
@@ -901,19 +989,19 @@
             <div class="field">
               <label for="fPackage">Package</label>
               <select id="fPackage">
-                <option>Not sure yet</option>
-                <option>Launch</option>
-                <option>Growth</option>
-                <option>Custom</option>
+                <option value="Not sure yet">Not sure yet</option>
+                <option value="Launch">Launch</option>
+                <option value="Growth">Growth</option>
+                <option value="Custom">Custom</option>
               </select>
             </div>
             <div class="field">
               <label for="fTimeline">Timeline</label>
               <select id="fTimeline">
-                <option>Flexible</option>
-                <option>As soon as possible</option>
-                <option>Within a month</option>
-                <option>1–3 months</option>
+                <option value="Flexible">Flexible</option>
+                <option value="As soon as possible">As soon as possible</option>
+                <option value="Within a month">Within a month</option>
+                <option value="1–3 months">1–3 months</option>
               </select>
             </div>
           </div>
@@ -944,6 +1032,7 @@
         <a href="#services">Services</a>
         <a href="#work">Work</a>
         <a href="#process">Process</a>
+        <a href="#team">Team</a>
         <a href="#packages">Packages</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -994,6 +1083,57 @@
   /* marquee duplicate for seamless loop */
   var track = document.getElementById("marqueeTrack");
   track.innerHTML += track.innerHTML;
+
+  /* language: English / বাংলা */
+  var lang = "en";
+  var BN = {"Services": "সার্ভিস", "Work": "আমাদের কাজ", "Process": "প্রক্রিয়া", "Team": "টিম", "Packages": "প্যাকেজ", "FAQ": "জিজ্ঞাসা", "Start a project": "প্রজেক্ট শুরু করুন", "Start a project →": "প্রজেক্ট শুরু করুন →", "Web development agency": "ওয়েব ডেভেলপমেন্ট এজেন্সি", "We build websites that feel": "আমাদের ওয়েবসাইটগুলো মনে হয়", "alive.": "জীবন্ত।", "DharaDev designs and develops modern, fast, glass-smooth websites and web apps — beautiful on every screen, built with clean code, and made to turn visitors into customers.": "আধুনিক, দ্রুত, গ্লাসের মতো মসৃণ ওয়েবসাইট ও ওয়েব অ্যাপ ডিজাইন ও ডেভেলপ করে DharaDev — প্রতিটি স্ক্রিনে সুন্দর, পরিষ্কার কোডে তৈরি, আর ভিজিটরকে কাস্টমারে রূপান্তরের জন্য বানানো।", "Start your project": "আপনার প্রজেক্ট শুরু করুন", "See what we build": "আমরা যা বানাই দেখুন", "Responsive design": "রেসপন্সিভ ডিজাইন", "Fast loading": "দ্রুত লোডিং", "SEO-ready": "SEO-রেডি", "3D & motion": "3D ও মোশন", "Clean Code": "পরিষ্কার কোড", "Modern stack": "আধুনিক স্ট্যাক", "Blazing Fast": "অত্যন্ত দ্রুত", "Optimised builds": "অপ্টিমাইজড বিল্ড", "DD Mark": "DD মার্ক", "The DharaDev ribbon": "DharaDev-এর রিবন", "The DharaDev mark": "DharaDev মার্ক", "DD ribbon · Design → Develop → Launch": "DD রিবন · ডিজাইন → ডেভেলপ → লঞ্চ", "Move to explore ⟳": "দেখতে কার্সর নাড়ান ⟳", "Websites": "ওয়েবসাইট", "Web Apps": "ওয়েব অ্যাপ", "E-commerce": "ই-কমার্স", "UI / UX Design": "UI / UX ডিজাইন", "Landing Pages": "ল্যান্ডিং পেজ", "Dashboards": "ড্যাশবোর্ড", "3D Experiences": "3D অভিজ্ঞতা", "SEO & Speed": "SEO ও গতি", "Brand Sites": "ব্র্যান্ড সাইট", "Maintenance": "রক্ষণাবেক্ষণ", "Everything your brand needs": "ওয়েবে আপনার ব্র্যান্ডের", "on the web": "যা যা দরকার", "From a single landing page to a full web application — one team for design, development, and launch.": "একটি ল্যান্ডিং পেজ থেকে পূর্ণাঙ্গ ওয়েব অ্যাপ্লিকেশন পর্যন্ত — ডিজাইন, ডেভেলপমেন্ট ও লঞ্চের জন্য একটাই টিম।", "Web Development": "ওয়েব ডেভেলপমেন্ট", "Custom business websites that load fast, look premium, and work flawlessly on phones, tablets, and desktops.": "কাস্টম বিজনেস ওয়েবসাইট যা দ্রুত লোড হয়, দেখতে প্রিমিয়াম লাগে, আর ফোন, ট্যাবলেট ও ডেস্কটপে নিখুঁতভাবে চলে।", "Business sites": "বিজনেস সাইট", "Portfolios": "পোর্টফোলিও", "Company profiles": "কোম্পানি প্রোফাইল", "Interfaces people understand instantly — thoughtful layouts, glass-smooth visuals, and motion with purpose.": "মানুষ যাতে সঙ্গে সঙ্গে বুঝতে পারে এমন ইন্টারফেস — ভাবনাচিন্তা করা লেআউট, গ্লাসের মতো মসৃণ ভিজ্যুয়াল, আর উদ্দেশ্যপূর্ণ মোশন।", "Wireframes": "ওয়্যারফ্রেম", "Design systems": "ডিজাইন সিস্টেম", "Prototypes": "প্রোটোটাইপ", "Online stores with smooth product browsing, easy checkout, and everything you need to sell with confidence.": "মসৃণ প্রোডাক্ট ব্রাউজিং, সহজ চেকআউট, আর আত্মবিশ্বাসের সঙ্গে বিক্রির জন্য যা যা লাগে সবসহ অনলাইন স্টোর।", "Online stores": "অনলাইন স্টোর", "Payments": "পেমেন্ট", "Product pages": "প্রোডাক্ট পেজ", "Web Apps & Dashboards": "ওয়েব অ্যাপ ও ড্যাশবোর্ড", "Custom tools for your business — admin panels, booking systems, dashboards, and data-driven applications.": "আপনার ব্যবসার জন্য কাস্টম টুল — অ্যাডমিন প্যানেল, বুকিং সিস্টেম, ড্যাশবোর্ড আর ডেটা-ভিত্তিক অ্যাপ্লিকেশন।", "Booking systems": "বুকিং সিস্টেম", "Custom tools": "কাস্টম টুল", "Landing & Brand Sites": "ল্যান্ডিং ও ব্র্যান্ড সাইট", "High-impact pages for launches and campaigns — bold visuals, clear message, one strong call to action.": "লঞ্চ ও ক্যাম্পেইনের জন্য হাই-ইমপ্যাক্ট পেজ — সাহসী ভিজ্যুয়াল, স্পষ্ট বার্তা, একটি শক্তিশালী কল টু অ্যাকশন।", "Campaigns": "ক্যাম্পেইন", "Product launches": "প্রোডাক্ট লঞ্চ", "Events": "ইভেন্ট", "Care, SEO & Speed": "যত্ন, SEO ও গতি", "We keep your site fast, secure, and findable — updates, performance tuning, and search optimisation.": "আপনার সাইটকে দ্রুত, নিরাপদ ও সহজে খুঁজে পাওয়া যায় এমন রাখি — আপডেট, পারফরম্যান্স টিউনিং আর সার্চ অপ্টিমাইজেশনসহ।", "SEO basics": "SEO-র মূল বিষয়", "Performance": "পারফরম্যান্স", "What we build": "আমরা যা বানাই", "Project types we": "আমরা যেসব প্রজেক্ট", "craft": "বানাই", "Tap any card to see what goes into that kind of build — features, stack, and the experience we aim for.": "যেকোনো কার্ডে ট্যাপ করে দেখুন ওই ধরনের বিল্ডে কী কী থাকে — ফিচার, স্ট্যাক আর আমরা যে অভিজ্ঞতা দিতে চাই।", "All": "সবগুলো", "Website": "ওয়েবসাইট", "Web App": "ওয়েব অ্যাপ", "E-commerce Storefront": "ই-কমার্স স্টোরফ্রন্ট", "A complete online store: product catalogues with filters, a frictionless cart and checkout, order management, and pages tuned to convert browsers into buyers — on any device.": "একটি সম্পূর্ণ অনলাইন স্টোর: ফিল্টারসহ প্রোডাক্ট ক্যাটালগ, ঝামেলাহীন কার্ট ও চেকআউট, অর্ডার ম্যানেজমেন্ট, আর ব্রাউজারকে ক্রেতায় রূপান্তরের জন্য সাজানো পেজ — যেকোনো ডিভাইসে।", "Product catalogue,Cart & checkout,Payments,Order dashboard,Mobile-first": "প্রোডাক্ট ক্যাটালগ,কার্ট ও চেকআউট,পেমেন্ট,অর্ডার ড্যাশবোর্ড,মোবাইল-ফার্স্ট", "Catalogue, cart, checkout & orders — a store that sells while you sleep.": "ক্যাটালগ, কার্ট, চেকআউট ও অর্ডার — ঘুমের মধ্যেও বিক্রি চলা একটি স্টোর।", "SaaS Dashboard": "SaaS ড্যাশবোর্ড", "A data-rich admin experience: live charts, searchable tables, role-based access, and a glass interface that keeps complex information calm and readable.": "ডেটাসমৃদ্ধ অ্যাডমিন অভিজ্ঞতা: লাইভ চার্ট, সার্চ করা যায় এমন টেবিল, রোল-ভিত্তিক অ্যাক্সেস, আর জটিল তথ্যকে শান্ত ও পাঠযোগ্য রাখা গ্লাস ইন্টারফেস।", "Live charts,Data tables,User roles,Search & filters,Dark mode": "লাইভ চার্ট,ডেটা টেবিল,ইউজার রোল,সার্চ ও ফিল্টার,ডার্ক মোড", "Charts, tables and controls in a calm, glassy admin experience.": "শান্ত, গ্লাসি অ্যাডমিন অভিজ্ঞতায় চার্ট, টেবিল ও কন্ট্রোল।", "Restaurant & Café Site": "রেস্টুরেন্ট ও ক্যাফে সাইট", "A mouth-watering presence for food businesses: menus that update easily, photo-forward galleries, online reservations, and directions one tap away.": "খাবারের ব্যবসার জন্য মুখে জল আনা উপস্থিতি: সহজে আপডেট করা যায় এমন মেনু, ছবি-কেন্দ্রিক গ্যালারি, অনলাইন রিজার্ভেশন, আর এক ট্যাপেই দিকনির্দেশনা।", "Digital menu,Reservations,Gallery,Maps & contact,Fast photos": "ডিজিটাল মেনু,রিজার্ভেশন,গ্যালারি,ম্যাপ ও যোগাযোগ,দ্রুত ছবি", "Menus, gallery and reservations with appetite built in.": "ক্ষুধা জাগানো মেনু, গ্যালারি ও রিজার্ভেশন।", "Agency & Portfolio Site": "এজেন্সি ও পোর্টফোলিও সাইট", "A bold portfolio that shows work beautifully: case-study pages, smooth scroll motion, 3D touches, and a contact flow that makes enquiries effortless.": "আপনার কাজকে সুন্দরভাবে তুলে ধরা সাহসী পোর্টফোলিও: কেস-স্টাডি পেজ, মসৃণ স্ক্রল মোশন, 3D ছোঁয়া, আর সহজে জিজ্ঞাসা পাঠানোর কন্টাক্ট ফ্লো।", "Case studies,Scroll motion,3D elements,Contact flow,SEO-ready": "কেস স্টাডি,স্ক্রল মোশন,3D এলিমেন্ট,কন্টাক্ট ফ্লো,SEO-রেডি", "Case studies and motion that make your work unforgettable.": "কেস স্টাডি ও মোশন যা আপনার কাজকে অবিস্মরণীয় করে তোলে।", "Booking & Scheduling System": "বুকিং ও শিডিউলিং সিস্টেম", "Booking System": "বুকিং সিস্টেম", "Let customers book appointments, classes, or tables online — with live availability, confirmations, and a simple panel for your team to manage it all.": "কাস্টমারদের অনলাইনে অ্যাপয়েন্টমেন্ট, ক্লাস বা টেবিল বুক করতে দিন — লাইভ অ্যাভেইলেবিলিটি, কনফার্মেশন, আর আপনার টিমের জন্য সহজ প্যানেলসহ।", "Live availability,Confirmations,Team panel,Reminders,Payments": "লাইভ অ্যাভেইলেবিলিটি,কনফার্মেশন,টিম প্যানেল,রিমাইন্ডার,পেমেন্ট", "Appointments and reservations, handled automatically.": "অ্যাপয়েন্টমেন্ট ও রিজার্ভেশন, স্বয়ংক্রিয়ভাবে সামলানো।", "Fashion & Lifestyle Shop": "ফ্যাশন ও লাইফস্টাইল শপ", "An editorial shopping experience: lookbooks, size guides, wishlists, and product pages with rich imagery that still load in a blink.": "একটি এডিটোরিয়াল শপিং অভিজ্ঞতা: লুকবুক, সাইজ গাইড, উইশলিস্ট, আর সমৃদ্ধ ছবিসহ প্রোডাক্ট পেজ যা তবুও চোখের পলকে লোড হয়।", "Lookbooks,Wishlist,Size guides,Rich imagery,Fast checkout": "লুকবুক,উইশলিস্ট,সাইজ গাইড,সমৃদ্ধ ছবি,দ্রুত চেকআউট", "Editorial product pages with a checkout that glides.": "মসৃণ চেকআউটসহ এডিটোরিয়াল প্রোডাক্ট পেজ।", "From idea to launch,": "আইডিয়া থেকে লঞ্চ,", "in flow": "এক ছন্দে", "A clear, friendly process — you always know what is happening and what comes next.": "স্পষ্ট ও বন্ধুসুলভ প্রক্রিয়া — কী হচ্ছে আর এরপর কী আসছে, সবসময় জানতে পারবেন।", "Discover": "জানা-বোঝা", "We listen first — your goals, your customers, and what success looks like for this project.": "আমরা আগে শুনি — আপনার লক্ষ্য, আপনার কাস্টমার, আর এই প্রজেক্টে সাফল্য বলতে কী বোঝায়।", "Design": "ডিজাইন", "You see the look and feel early: layouts, colours, and motion, refined together until it feels right.": "লুক ও অনুভূতি আগেভাগেই দেখতে পাবেন: লেআউট, রং ও মোশন — ঠিক মনে না হওয়া পর্যন্ত একসঙ্গে পরিমার্জন করা হয়।", "Develop": "ডেভেলপ", "Clean, fast code brings the design to life — responsive, accessible, and tested on real devices.": "পরিষ্কার ও দ্রুত কোড ডিজাইনকে জীবন্ত করে — রেসপন্সিভ, অ্যাক্সেসিবল, আর আসল ডিভাইসে পরীক্ষিত।", "Launch & Grow": "লঞ্চ ও প্রবৃদ্ধি", "We ship, measure, and keep improving — updates, speed, and SEO support after go-live.": "আমরা শিপ করি, মাপি, আর উন্নত করতে থাকি — লাইভ হওয়ার পর আপডেট, গতি ও SEO সাপোর্টসহ।", "Why DharaDev": "কেন DharaDev", "Small team energy,": "ছোট টিমের প্রাণ,", "serious craft": "গুরুতর কারুকাজ", "Web Development Agency": "ওয়েব ডেভেলপমেন্ট এজেন্সি", "Built like a product, not a template": "টেমপ্লেট নয়, প্রোডাক্টের মতো তৈরি", "Every DharaDev site is designed around your brand and your customers — no copy-paste themes, no bloated page builders.": "প্রতিটি DharaDev সাইট আপনার ব্র্যান্ড ও কাস্টমারকে ঘিরে ডিজাইন করা — কপি-পেস্ট থিম নয়, ভারী পেজ বিল্ডারও নয়।", "Design that stands out": "আলাদা করে চোখে পড়া ডিজাইন", "Glass, motion and 3D used with taste — memorable, never gimmicky.": "রুচির সঙ্গে ব্যবহার করা গ্লাস, মোশন ও 3D — স্মরণীয়, কখনোই চটকদার নয়।", "Speed your visitors feel": "ভিজিটর যেই গতি অনুভব করবে", "Optimised images, lean code, and hosting-ready builds.": "অপ্টিমাইজড ছবি, হালকা কোড, আর হোস্টিং-রেডি বিল্ড।", "Clear communication": "স্পষ্ট যোগাযোগ", "Regular updates in plain language, from first sketch to launch day.": "সহজ ভাষায় নিয়মিত আপডেট, প্রথম স্কেচ থেকে লঞ্চের দিন পর্যন্ত।", "Our toolbox": "আমাদের টুলবক্স", "Modern, proven technology — chosen per project, never forced.": "আধুনিক ও প্রমাণিত প্রযুক্তি — প্রজেক্ট অনুযায়ী বেছে নেওয়া, কখনো জোর করে চাপানো নয়।", "Our Team": "আমাদের টিম", "The people behind the": "কোডের পেছনের", "code": "মানুষগুলো", "A small, focused team — design, frontend and backend under one roof, so your project moves fast and stays consistent.": "ছোট ও ফোকাসড একটি টিম — ডিজাইন, ফ্রন্টএন্ড ও ব্যাকএন্ড এক ছাদের নিচে, তাই আপনার প্রজেক্ট দ্রুত এগোয় আর ধারাবাহিক থাকে।", "Available for projects": "প্রজেক্ট নিতে প্রস্তুত", "Ariful Islam": "আরিফুল ইসলাম", "Lead Developer": "লিড ডেভেলপার", "Plans the architecture and leads development end to end — turning ideas into fast, reliable products.": "আর্কিটেকচার পরিকল্পনা করে শুরু থেকে শেষ পর্যন্ত ডেভেলপমেন্টের নেতৃত্ব দেন — আইডিয়াকে দ্রুত ও নির্ভরযোগ্য প্রোডাক্টে রূপ দেন।", "Tanvir Hasan": "তানভীর হাসান", "Frontend Developer": "ফ্রন্টএন্ড ডেভেলপার", "Crafts the interfaces you see and touch — glass-smooth layouts, motion and 3D details on every screen.": "আপনি যা দেখেন ও ছোঁন সেই ইন্টারফেস বানান — প্রতিটি স্ক্রিনে গ্লাসের মতো মসৃণ লেআউট, মোশন ও 3D ডিটেইল।", "Rakibul Islam": "রাকিবুল ইসলাম", "Backend Developer": "ব্যাকএন্ড ডেভেলপার", "Builds the engine behind the scenes — APIs, data and integrations that keep everything running smoothly.": "পর্দার পেছনের ইঞ্জিন বানান — API, ডেটা ও ইন্টিগ্রেশন যা সবকিছু মসৃণভাবে চালু রাখে।", "Databases": "ডেটাবেস", "Pick a starting point,": "একটি শুরু বেছে নিন,", "we tailor the rest": "বাকিটা আমরা সাজিয়ে দেব", "Every project gets a custom quote after a short conversation — these packages show how engagements usually begin.": "ছোট্ট একটি আলোচনার পর প্রতিটি প্রজেক্টের জন্য কাস্টম কোট দেওয়া হয় — এই প্যাকেজগুলো দেখায় কাজ সাধারণত কীভাবে শুরু হয়।", "Launch": "লঞ্চ", "For new businesses that need a sharp online presence, fast.": "নতুন ব্যবসার জন্য, যাদের দ্রুত একটি ধারালো অনলাইন উপস্থিতি দরকার।", "Up to 5 custom pages": "সর্বোচ্চ ৫টি কাস্টম পেজ", "Mobile-first responsive design": "মোবাইল-ফার্স্ট রেসপন্সিভ ডিজাইন", "Contact form & maps": "কন্টাক্ট ফর্ম ও ম্যাপ", "Basic SEO setup": "বেসিক SEO সেটআপ", "Start with Launch": "লঞ্চ দিয়ে শুরু করুন", "Most popular": "সবচেয়ে জনপ্রিয়", "Growth": "গ্রোথ", "For brands ready to sell, book, and grow online.": "যেসব ব্র্যান্ড অনলাইনে বিক্রি, বুকিং ও প্রবৃদ্ধির জন্য প্রস্তুত।", "Everything in Launch": "লঞ্চের সবকিছু", "E-commerce or booking system": "ই-কমার্স বা বুকিং সিস্টেম", "Motion & 3D touches": "মোশন ও 3D ছোঁয়া", "Analytics & speed tuning": "অ্যানালিটিক্স ও গতি টিউনিং", "Launch support": "লঞ্চ সাপোর্ট", "Start with Growth": "গ্রোথ দিয়ে শুরু করুন", "Custom": "কাস্টম", "For web apps, dashboards, and ideas that don't fit a box.": "ওয়েব অ্যাপ, ড্যাশবোর্ড আর বাক্সে না-ধরা আইডিয়ার জন্য।", "Custom web application": "কাস্টম ওয়েব অ্যাপ্লিকেশন", "Dashboards & admin panels": "ড্যাশবোর্ড ও অ্যাডমিন প্যানেল", "API & third-party integrations": "API ও থার্ড-পার্টি ইন্টিগ্রেশন", "Ongoing development partner": "চলমান ডেভেলপমেন্ট পার্টনার", "Start with Custom": "কাস্টম দিয়ে শুরু করুন", "Questions,": "প্রশ্নের", "answered": "উত্তর", "How long does a website take?": "কতদিনে একটি ওয়েবসাইট তৈরি হয়?", "A focused business site typically takes a few weeks from design approval; stores and web apps take longer depending on features. You'll get a clear timeline with your quote — and updates at every step.": "ডিজাইন অনুমোদনের পর একটি ফোকাসড বিজনেস সাইট সাধারণত কয়েক সপ্তাহে হয়; ফিচারের উপর নির্ভর করে স্টোর ও ওয়েব অ্যাপে বেশি সময় লাগে। কোটের সঙ্গেই স্পষ্ট টাইমলাইন পাবেন — আর প্রতিটি ধাপে আপডেটও।", "What do you need from me to start?": "শুরু করতে আমার কাছ থেকে কী লাগবে?", "Just your goals and any existing brand material — logo, colours, photos, text. Don't have them yet? We can help shape the content and look together during the design phase.": "শুধু আপনার লক্ষ্য আর বিদ্যমান ব্র্যান্ড উপকরণ — লোগো, রং, ছবি, লেখা। এখনো না থাকলে ডিজাইন পর্বে কন্টেন্ট ও লুক একসঙ্গে গড়তে সাহায্য করতে পারি।", "Can you redesign my existing website?": "আমার বিদ্যমান ওয়েবসাইট কি রিডিজাইন করতে পারবেন?", "Yes. We audit what's working, keep what your customers love, and rebuild the rest with a modern design, faster load times, and a structure that's easier to grow.": "হ্যাঁ। যা কাজ করছে তা যাচাই করি, কাস্টমার যা ভালোবাসে তা রাখি, আর বাকিটা আধুনিক ডিজাইন, দ্রুত লোড টাইম ও সহজে বাড়ানো যায় এমন কাঠামো দিয়ে নতুন করে বানাই।", "Do you help after launch?": "লঞ্চের পর কি সাহায্য করেন?", "Absolutely — updates, new pages, speed and SEO tuning, and small improvements are all available as ongoing care, so your site keeps getting better after go-live.": "অবশ্যই — আপডেট, নতুন পেজ, গতি ও SEO টিউনিং, আর ছোটখাটো উন্নতি চলমান যত্ন হিসেবে পাওয়া যায়, যাতে লাইভ হওয়ার পরও আপনার সাইট আরও ভালো হতে থাকে।", "Let's build something": "চলুন", "beautiful": "সুন্দর কিছু", "together.": "বানাই।", "Tell us about your project using the brief builder — it creates a tidy summary you can copy and send to the DharaDev team through your usual channel.": "ব্রিফ বিল্ডার দিয়ে আপনার প্রজেক্টের কথা জানান — এটি একটি গোছানো সারসংক্ষেপ তৈরি করে যা কপি করে আপনার পরিচিত মাধ্যমে DharaDev টিমকে পাঠাতে পারবেন।", "Free first consultation": "প্রথম পরামর্শ ফ্রি", "We reply with honest next steps": "আমরা সৎ পরবর্তী পদক্ষেপসহ উত্তর দিই", "Clear timeline & quote": "স্পষ্ট টাইমলাইন ও কোট", "No surprises, no hidden extras": "কোনো চমক নয়, লুকানো খরচও নয়", "Support after launch": "লঞ্চের পর সাপোর্ট", "Care plans for updates & growth": "আপডেট ও প্রবৃদ্ধির জন্য কেয়ার প্ল্যান", "Project brief builder": "প্রজেক্ট ব্রিফ বিল্ডার", "Fill this in and generate a ready-to-send brief.": "এটি পূরণ করে পাঠানোর মতো ব্রিফ তৈরি করুন।", "Your name": "আপনার নাম", "Project type": "প্রজেক্টের ধরন", "Business website": "বিজনেস ওয়েবসাইট", "E-commerce store": "ই-কমার্স স্টোর", "Web app / dashboard": "ওয়েব অ্যাপ / ড্যাশবোর্ড", "Landing page": "ল্যান্ডিং পেজ", "Redesign existing site": "বিদ্যমান সাইট রিডিজাইন", "Something else": "অন্য কিছু", "Package": "প্যাকেজ", "Not sure yet": "এখনো নিশ্চিত নই", "Timeline": "টাইমলাইন", "Flexible": "নমনীয়", "As soon as possible": "যত তাড়াতাড়ি সম্ভব", "Within a month": "এক মাসের মধ্যে", "1–3 months": "১–৩ মাস", "About your project": "আপনার প্রজেক্ট সম্পর্কে", "Generate my brief": "আমার ব্রিফ তৈরি করুন", "Copy brief": "ব্রিফ কপি করুন", "Websites & web apps with a glass-smooth flow.": "গ্লাসের মতো মসৃণ ছন্দে ওয়েবসাইট ও ওয়েব অ্যাপ।", "Contact": "যোগাযোগ", "DharaDev — Web Development Agency. Crafted with glass, light & code.": "DharaDev — ওয়েব ডেভেলপমেন্ট এজেন্সি। গ্লাস, আলো ও কোড দিয়ে তৈরি।", "Project": "প্রজেক্ট", "Build something like this": "এমন কিছু বানান", "Main": "প্রধান", "DharaDev home": "DharaDev হোম", "Toggle light and dark mode": "লাইট ও ডার্ক মোড বদলান", "Open menu": "মেনু খুলুন", "Interactive 3D DharaDev DD logo ribbon with orbiting rings and floating glass shapes": "ইন্টারঅ্যাক্টিভ 3D DharaDev DD লোগো রিবন, চারপাশে অরবিট রিং ও ভাসমান গ্লাস আকৃতিসহ", "Filter project types": "প্রজেক্টের ধরন ফিল্টার করুন", "DharaDev logo": "DharaDev লোগো", "Footer": "ফুটার", "Close details": "বিবরণ বন্ধ করুন", "e.g. Alex Rahman": "যেমন: Alex Rahman", "What are you building? Who is it for? Any must-have features?": "আপনি কী বানাচ্ছেন? কার জন্য? অবশ্যই থাকতে হবে এমন ফিচার আছে কি?"};
+  var textNodes = [], attrNodes = [];
+  (function collectText(){
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        var p = node.parentNode;
+        if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var n;
+    while ((n = walker.nextNode())) textNodes.push([n, n.nodeValue]);
+    document.querySelectorAll("[placeholder],[aria-label],[alt],[data-title],[data-tag],[data-desc],[data-stack]")
+      .forEach(function(el){
+        ["placeholder","aria-label","alt","data-title","data-tag","data-desc","data-stack"].forEach(function(a){
+          if (el.hasAttribute(a)) attrNodes.push([el, a, el.getAttribute(a)]);
+        });
+      });
+  })();
+  function applyLang(next){
+    lang = next;
+    document.documentElement.setAttribute("lang", next);
+    textNodes.forEach(function(pair){
+      var orig = pair[1];
+      if (next === "bn"){
+        var m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        pair[0].nodeValue = BN[m[2]] ? m[1] + BN[m[2]] + m[3] : orig;
+      } else pair[0].nodeValue = orig;
+    });
+    attrNodes.forEach(function(t){
+      t[0].setAttribute(t[1], next === "bn" && BN[t[2]] ? BN[t[2]] : t[2]);
+    });
+    document.title = next === "bn" ? "DharaDev — ওয়েব ডেভেলপমেন্ট এজেন্সি" : "DharaDev — Web Development Agency";
+    document.getElementById("langLabel").textContent = next === "bn" ? "EN" : "বাংলা";
+    document.getElementById("langBtn").setAttribute("aria-label",
+      next === "bn" ? "Switch to English" : "বাংলায় বদলান");
+    var out = document.getElementById("briefOut");
+    if (out) out.classList.remove("show");
+    var copy = document.getElementById("copyBtn");
+    if (copy) copy.classList.remove("show");
+    document.querySelectorAll(".faq-item.open .faq-a").forEach(function(a){
+      a.style.maxHeight = a.scrollHeight + "px";
+    });
+  }
+  document.getElementById("langBtn").addEventListener("click", function(){
+    applyLang(lang === "bn" ? "en" : "bn");
+  });
+  if ((navigator.language || "").toLowerCase().indexOf("bn") === 0) applyLang("bn");
 
   /* scroll reveal */
   var io = new IntersectionObserver(function(entries){
@@ -1102,25 +1242,30 @@
   document.getElementById("briefForm").addEventListener("submit", function(e){
     e.preventDefault();
     var name = document.getElementById("fName").value.trim();
-    var type = document.getElementById("fType").value;
-    var pack = document.getElementById("fPackage").value;
-    var timeline = document.getElementById("fTimeline").value;
+    function selText(id){ var el = document.getElementById(id); return el.options[el.selectedIndex].textContent; }
+    var type = selText("fType"), pack = selText("fPackage"), timeline = selText("fTimeline");
     var msg = document.getElementById("fMsg").value.trim();
-    briefText =
-      "Hi DharaDev! I'd like to start a project.\n" +
-      (name ? "Name: " + name + "\n" : "") +
-      "Project type: " + type + "\n" +
-      "Package: " + pack + "\n" +
-      "Timeline: " + timeline +
-      (msg ? "\nAbout the project: " + msg : "");
+    briefText = lang === "bn"
+      ? "হ্যালো DharaDev! আমি একটি প্রজেক্ট শুরু করতে চাই।\n" +
+        (name ? "নাম: " + name + "\n" : "") +
+        "প্রজেক্টের ধরন: " + type + "\n" +
+        "প্যাকেজ: " + pack + "\n" +
+        "টাইমলাইন: " + timeline +
+        (msg ? "\nপ্রজেক্ট সম্পর্কে: " + msg : "")
+      : "Hi DharaDev! I'd like to start a project.\n" +
+        (name ? "Name: " + name + "\n" : "") +
+        "Project type: " + type + "\n" +
+        "Package: " + pack + "\n" +
+        "Timeline: " + timeline +
+        (msg ? "\nAbout the project: " + msg : "");
     var out = document.getElementById("briefOut");
     out.textContent = briefText;
     out.classList.add("show");
     document.getElementById("copyBtn").classList.add("show");
-    showToast("Your brief is ready — copy it and send it to DharaDev.");
+    showToast(lang === "bn" ? "আপনার ব্রিফ তৈরি — কপি করে DharaDev-কে পাঠিয়ে দিন।" : "Your brief is ready — copy it and send it to DharaDev.");
   });
   document.getElementById("copyBtn").addEventListener("click", function(){
-    function done(){ showToast("Brief copied to clipboard."); }
+    function done(){ showToast(lang === "bn" ? "ব্রিফ ক্লিপবোর্ডে কপি হয়েছে।" : "Brief copied to clipboard."); }
     if (navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(briefText).then(done, function(){ fallbackCopy(); });
     } else fallbackCopy();
@@ -1129,7 +1274,7 @@
       ta.value = briefText; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); done(); }
-      catch(err){ showToast("Copy failed — select the brief text manually."); }
+      catch(err){ showToast(lang === "bn" ? "কপি ব্যর্থ — ব্রিফের লেখা নিজে সিলেক্ট করুন।" : "Copy failed — select the brief text manually."); }
       document.body.removeChild(ta);
     }
   });
@@ -1138,7 +1283,7 @@
   var errBox = document.getElementById("glError");
   window.addEventListener("error", function(e){
     if (e.message && /THREE|WebGL/i.test(e.message)){
-      errBox.textContent = "3D preview could not load on this device — the rest of the site works as normal.";
+      errBox.textContent = lang === "bn" ? "এই ডিভাইসে 3D প্রিভিউ লোড করা যায়নি — সাইটের বাকি অংশ স্বাভাবিকভাবে কাজ করছে।" : "3D preview could not load on this device — the rest of the site works as normal.";
       errBox.style.display = "block";
     }
   });
@@ -1523,7 +1668,7 @@
     }
     animate();
   } catch(err){
-    errBox.textContent = "3D preview could not load on this device — the rest of the site works as normal.";
+    errBox.textContent = lang === "bn" ? "এই ডিভাইসে 3D প্রিভিউ লোড করা যায়নি — সাইটের বাকি অংশ স্বাভাবিকভাবে কাজ করছে।" : "3D preview could not load on this device — the rest of the site works as normal.";
     errBox.style.display = "block";
   }
   }
