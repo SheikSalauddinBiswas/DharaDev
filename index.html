@@ -1479,7 +1479,7 @@
     ledStrip.castShadow = false;
 
     /* ---------- monitor screen: this site scrolling <-> DD logo wallpaper ----------
-       5 seconds the DharaDev site scrolls inside a browser window on the
+       10 seconds the DharaDev site scrolls inside a browser window on the
        monitor, then the original DD logo wallpaper shows for 5 seconds,
        crossfading between the two. The miniature site is pre-rendered once
        to an offscreen canvas (and re-rendered when theme/language change),
@@ -2249,20 +2249,20 @@
         return;
       }
       screenClock += dt;
-      var t = screenClock % 10;
+      var t = screenClock % 15;
       var maxScroll = Math.max(0, siteContentH - VIEW_H);
       var alpha, scrollY;
-      if (t < 5){
+      if (t < 10){
         /* site phase: fade in, brief hold at the top, scroll to the
-           footer, brief hold — 5 seconds in all */
+           footer, brief hold — 10 seconds in all */
         alpha = Math.min(1, t / 0.45);
-        var sp = (t - 0.55) / 4.2;
+        var sp = (t - 0.7) / 8.9;
         sp = Math.max(0, Math.min(1, sp));
         var smoother = sp * sp * sp * (sp * (sp * 6 - 15) + 10);
         scrollY = maxScroll * (sp * 0.62 + smoother * 0.38);
       } else {
         /* wallpaper phase: crossfade to the DD logo, hold 5 seconds */
-        alpha = Math.max(0, 1 - (t - 5) / 0.45);
+        alpha = Math.max(0, 1 - (t - 10) / 0.45);
         scrollY = maxScroll;
       }
       var key = Math.round(alpha * 60) + ":" + Math.round(scrollY);
