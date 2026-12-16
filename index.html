@@ -523,6 +523,166 @@
   @media(max-width:560px){.nav{gap:8px;padding:8px 10px 8px 12px}.logo{font-size:1rem;gap:6px;white-space:nowrap}.logo-img{height:28px}.nav-actions{gap:7px;margin-left:0}.lang-btn{padding:0 9px;gap:5px;font-size:.88rem}.lang-btn svg{width:15px;height:15px}.icon-btn{width:40px;height:40px}}
   @media(max-width:400px){.logo{font-size:.95rem}.lang-btn svg{display:none}}
 
+
+  /* ---------- motion-graphics icons (1–2s) ---------- */
+  .m-ico path,.m-ico circle,.m-ico rect,.m-ico line,.m-ico polyline{
+    stroke-dasharray:100;stroke-dashoffset:0}
+  @keyframes iconDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes iconDraw2{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  header .m-ico path,header .m-ico circle,header .m-ico rect,
+  .hero .m-ico path,.hero .m-ico circle,.hero .m-ico rect{
+    animation:iconDraw 1.6s cubic-bezier(.4,0,.2,1) both}
+  .reveal.in .m-ico path,.reveal.in .m-ico circle,.reveal.in .m-ico rect{
+    animation:iconDraw 1.5s .12s cubic-bezier(.4,0,.2,1) both}
+  @keyframes iconPop{0%{transform:scale(1) rotate(0)}28%{transform:scale(1.16) rotate(-7deg)}
+    52%{transform:scale(.95) rotate(5deg)}74%{transform:scale(1.07) rotate(-2deg)}
+    100%{transform:scale(1) rotate(0)}}
+  @keyframes iconPlay{0%{transform:scale(1) rotate(0)}30%{transform:scale(1.22) rotate(-14deg)}
+    55%{transform:scale(.92) rotate(10deg)}78%{transform:scale(1.1) rotate(-4deg)}
+    100%{transform:scale(1) rotate(0)}}
+  .icon-play svg{animation:iconPlay 1.6s cubic-bezier(.34,1.4,.4,1)}
+  .svc:hover .svc-ico,.contact-points>div:hover .cp-ico,.why-list li:hover .tick,
+  .float-chip:hover .fc-ico,.member:hover .member-go svg{animation:iconPop 1.3s cubic-bezier(.34,1.4,.4,1)}
+  .svc:hover .svc-ico .m-ico path,.svc:hover .svc-ico .m-ico circle,.svc:hover .svc-ico .m-ico rect,
+  .contact-points>div:hover .cp-ico .m-ico path,.contact-points>div:hover .cp-ico .m-ico circle,
+  .hero-points span:hover .m-ico path,.pack li:hover .m-ico path,.why-list li:hover .m-ico path,
+  .icon-btn:hover .m-ico path,.icon-btn:hover .m-ico circle,.lang-btn:hover .m-ico path,.lang-btn:hover .m-ico circle{
+    animation:iconDraw2 1.25s cubic-bezier(.4,0,.2,1) both}
+  .svc-ico,.cp-ico,.fc-ico,.tick{position:relative;overflow:hidden}
+  .svc-ico::after,.cp-ico::after,.fc-ico::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:55%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:translateX(-190%) skewX(-18deg);pointer-events:none}
+  .svc:hover .svc-ico::after,.contact-points>div:hover .cp-ico::after,.float-chip:hover .fc-ico::after{
+    transition:transform 1.15s ease;transform:translateX(320%) skewX(-18deg)}
+  @keyframes sunSpin{to{transform:rotate(360deg)}}
+  .ico-sun{animation:sunSpin 16s linear infinite;transform-origin:center}
+  #themeBtn:hover .ico-sun{animation:sunSpin 1.6s cubic-bezier(.4,0,.2,1)}
+  @keyframes moonSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+  .ico-moon{animation:moonSwing 2.6s ease-in-out infinite alternate;transform-origin:70% 30%}
+  #themeBtn:hover .ico-moon{animation:moonSwing .55s ease-in-out 3 alternate}
+  .lang-btn .m-ico{transition:transform 1.4s cubic-bezier(.4,0,.2,1)}
+  .lang-btn:hover .m-ico{transform:rotate(360deg)}
+  #menuBtn .m-ico path{transition:transform .5s cubic-bezier(.34,1.4,.4,1)}
+  #menuBtn:hover .m-ico path:nth-child(1){transform:translateX(2.5px)}
+  #menuBtn:hover .m-ico path:nth-child(2){transform:translateX(-2.5px);transition-delay:.08s}
+  #menuBtn:hover .m-ico path:nth-child(3){transform:translateX(2.5px);transition-delay:.16s}
+  .nav-links a{gap:7px}
+  .nav-links a svg,.mobile-menu a svg,.foot-links a svg{width:16px;height:16px;flex:none;color:var(--teal)}
+  .mobile-menu a{gap:11px}
+  .foot-links a{gap:7px}
+  .nav-links a:hover svg,.mobile-menu a:hover svg,.foot-links a:hover svg{animation:iconPop 1.3s cubic-bezier(.34,1.4,.4,1)}
+  .mobile-menu.open .m-ico path,.mobile-menu.open .m-ico circle,.mobile-menu.open .m-ico rect{
+    animation:iconDraw2 1.4s cubic-bezier(.4,0,.2,1) both}
+  .foot-links a:hover .m-ico path,.foot-links a:hover .m-ico circle,.foot-links a:hover .m-ico rect,
+  .nav-links a:hover .m-ico path,.nav-links a:hover .m-ico circle,.nav-links a:hover .m-ico rect{
+    animation:iconDraw2 1.25s cubic-bezier(.4,0,.2,1) both}
+  @media(max-width:1240px){.nav-links a{padding:9px 10px}}
+  @media(max-width:1150px){.nav-links a svg{display:none}}
+  .btn .m-ico{transition:transform .45s cubic-bezier(.34,1.4,.4,1)}
+  .btn:hover .m-ico{transform:translateX(4px)}
+  @keyframes chevBounce{0%{transform:rotate(0)}45%{transform:rotate(196deg) scale(1.14)}
+    70%{transform:rotate(172deg)}100%{transform:rotate(180deg)}}
+  .faq-item.open .chev{animation:chevBounce 1.15s cubic-bezier(.34,1.3,.4,1)}
+  @keyframes floatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .fc-ico{animation:floatBob 2.2s ease-in-out infinite}
+  .fc-2 .fc-ico{animation-delay:-.7s}.fc-3 .fc-ico{animation-delay:-1.4s}
+
+  /* ---------- work: more button ---------- */
+  .work-more-wrap{display:flex;justify-content:center;margin-top:30px}
+  .work-more-wrap[hidden]{display:none}
+  #workMoreBtn{min-width:210px}
+  #workMoreBtn .more-chev{transition:transform .5s cubic-bezier(.34,1.4,.4,1)}
+  #workMoreBtn.expanded .more-chev{transform:rotate(180deg)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+  .work.card-in{animation:cardIn .75s cubic-bezier(.2,.8,.25,1) both}
+
+  /* ---------- team cards as links ---------- */
+  a.member{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  a.member:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  a.member:active{transform:scale(.985)}
+  .member-go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;
+    font-size:.92rem;color:var(--teal);padding:9px 16px;border-radius:999px;
+    background:var(--chip);border:1px solid rgba(0,217,184,.45);transition:.25s}
+  a.member:hover .member-go{background:linear-gradient(135deg,var(--cyan),var(--teal));color:#02241d;border-color:transparent}
+  .member-go svg{width:16px;height:16px}
+
+  /* ---------- member profile page ---------- */
+  #profileView{padding:132px 0 30px}
+  #profileView[hidden]{display:none}
+  .profile-back{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;
+    font-weight:600;font-size:.92rem;background:var(--chip);border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);transition:.25s;margin-bottom:24px;min-height:44px}
+  .profile-back:hover{transform:translateY(-1px);border-color:var(--teal)}
+  .profile-back svg{width:16px;height:16px;color:var(--teal)}
+  .profile-hero{overflow:hidden;padding:0}
+  .profile-cover{height:190px;position:relative;overflow:hidden}
+  .profile-cover::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 45%),
+               radial-gradient(420px 200px at 85% -20%,rgba(255,255,255,.35),transparent 65%)}
+  .cover-1{background:linear-gradient(120deg,#5b2ee5,#1f7fe0 58%,#00d9b8)}
+  .cover-2{background:linear-gradient(120deg,#d92b6b,#f0442e 58%,#f97316)}
+  .cover-3{background:linear-gradient(120deg,#f97316,#ffc21c 62%,#b8f34d)}
+  .profile-head{display:flex;gap:26px;align-items:flex-end;padding:0 38px 34px;margin-top:-64px;flex-wrap:wrap}
+  .profile-avatar{width:150px;height:150px;border-radius:38px;display:grid;place-items:center;flex:none;
+    font-family:var(--font-d);font-weight:800;font-size:3rem;letter-spacing:.02em;color:#fff;position:relative;z-index:1;
+    border:4px solid var(--glass-border);
+    box-shadow:0 24px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -14px 28px rgba(0,0,0,.22)}
+  .profile-id{flex:1;min-width:230px;padding-bottom:6px}
+  .profile-id h1{font-size:clamp(2rem,4.6vw,3.1rem);margin:8px 0 4px}
+  .profile-role{color:var(--teal);font-weight:600;font-size:1.08rem}
+  .profile-url{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 13px;border-radius:999px;
+    font-size:.82rem;font-weight:600;color:var(--muted);background:var(--chip);border:1px solid var(--glass-border)}
+  .profile-url svg{width:13px;height:13px;color:var(--teal)}
+  .profile-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:22px;align-items:start}
+  .profile-card{padding:32px 30px}
+  .profile-card h2{font-size:1.45rem;margin-bottom:14px}
+  .profile-card>p{color:var(--muted);font-weight:400}
+  .profile-card>p+p{margin-top:12px}
+  .focus-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:13px}
+  .focus-list li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+  .focus-list .tick{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#03231c;
+    background:linear-gradient(140deg,var(--lime),#57b02e);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+  .focus-list .tick svg{width:14px;height:14px}
+  .skill-bars{display:grid;gap:16px;margin-top:6px}
+  .skill-bar-top{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem;margin-bottom:7px}
+  .skill-bar-top span:last-child{color:var(--teal)}
+  .skill-track{height:9px;border-radius:999px;background:var(--chip);border:1px solid var(--glass-border);overflow:hidden}
+  .skill-fill{height:100%;border-radius:999px;width:0;
+    background:linear-gradient(90deg,var(--cyan),var(--teal) 60%,var(--lime));
+    transition:width 1.5s cubic-bezier(.2,.8,.25,1)}
+  .profile-projects{margin-top:22px}
+  .profile-projects>h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:8px}
+  .profile-projects>p{color:var(--muted);margin-bottom:24px}
+  .pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .pp-card{padding:16px;text-align:left;width:100%;transition:transform .35s ease,border-color .35s}
+  .pp-card:hover{transform:translateY(-5px);border-color:rgba(0,217,184,.55)}
+  .pp-role{display:inline-flex;align-items:center;gap:7px;margin:14px 8px 0;padding:6px 12px;border-radius:999px;
+    font-size:.78rem;font-weight:600;color:var(--teal);background:var(--chip);border:1px solid var(--glass-border)}
+  .pp-role svg{width:13px;height:13px}
+  .profile-cta{margin-top:22px;padding:36px 34px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .profile-cta h2{font-size:1.6rem;margin-bottom:8px}
+  .profile-cta p{color:var(--muted);font-weight:400;max-width:34rem}
+  .profile-cta .btn{margin-left:auto}
+  .profile-others{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .profile-others a{display:inline-flex;align-items:center;gap:11px;padding:10px 18px 10px 10px;border-radius:999px;
+    font-weight:600;font-size:.92rem;background:var(--chip);border:1px solid var(--glass-border);
+    backdrop-filter:blur(12px);transition:.25s;min-height:48px}
+  .profile-others a:hover{transform:translateY(-2px);border-color:var(--teal)}
+  .profile-others .mini-av{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+    font-family:var(--font-d);font-weight:800;font-size:.8rem;color:#fff}
+  .profile-others small{display:block;color:var(--muted);font-weight:500;font-size:.76rem}
+  @media(max-width:880px){.profile-grid{grid-template-columns:1fr}}
+  @media(max-width:820px){.pp-grid{grid-template-columns:1fr}}
+  @media(max-width:560px){
+    #profileView{padding-top:116px}
+    .profile-cover{height:140px}
+    .profile-head{padding:0 22px 28px;margin-top:-52px;gap:18px}
+    .profile-avatar{width:112px;height:112px;border-radius:30px;font-size:2.25rem}
+    .profile-card{padding:26px 22px}
+    .profile-cta{padding:28px 24px}
+    .profile-cta .btn{margin-left:0;width:100%}
+  }
+
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -550,12 +710,12 @@
         <span>Dhara<em>Dev</em></span>
       </a>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
-        <a href="#team">Team</a>
-        <a href="#packages">Packages</a>
-        <a href="#faq">FAQ</a>
+        <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Services</a>
+        <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/></svg>Work</a>
+        <a href="#process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><path d="M7.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h.6"/></svg>Process</a>
+        <a href="#team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 4.9a3.4 3.4 0 0 1 0 6.2M17.6 14.2A6.2 6.2 0 0 1 21.2 20"/></svg>Team</a>
+        <a href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.2v9.6L12 21l8-4.2V7.2L12 3Z"/><path d="M4 7.2 12 11l8-3.8M12 11v10"/></svg>Packages</a>
+        <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>FAQ</a>
       </div>
       <div class="nav-actions">
         <button class="lang-btn" id="langBtn" type="button" aria-label="বাংলায় বদলান">
@@ -573,12 +733,12 @@
       </div>
     </nav>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#services">Services</a>
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#team">Team</a>
-      <a href="#packages">Packages</a>
-      <a href="#faq">FAQ</a>
+      <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Services</a>
+      <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/></svg>Work</a>
+      <a href="#process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><path d="M7.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h.6"/></svg>Process</a>
+      <a href="#team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 4.9a3.4 3.4 0 0 1 0 6.2M17.6 14.2A6.2 6.2 0 0 1 21.2 20"/></svg>Team</a>
+      <a href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.2v9.6L12 21l8-4.2V7.2L12 3Z"/><path d="M4 7.2 12 11l8-3.8M12 11v10"/></svg>Packages</a>
+      <a href="#faq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>FAQ</a>
       <a href="#contact">Start a project →</a>
     </div>
   </div>
@@ -813,6 +973,12 @@
           </span>
         </button>
       </div>
+      <div class="work-more-wrap" id="workMoreWrap">
+        <button class="btn btn-ghost" id="workMoreBtn" type="button" aria-expanded="false">
+          <span id="workMoreLabel">More projects</span>
+          <svg class="more-chev" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -914,10 +1080,10 @@
       <div class="sec-head center reveal">
         <span class="kicker">Our Team</span>
         <h2>The people behind the <span class="grad">code</span></h2>
-        <p>A small, focused team — design, frontend and backend under one roof, so your project moves fast and stays consistent.</p>
+        <p>A small, focused team — design, frontend and backend under one roof, so your project moves fast and stays consistent. Tap a profile to see their full details and projects.</p>
       </div>
       <div class="team-grid">
-        <article class="member glass reveal">
+        <a class="member glass reveal" href="#/team/ariful-islam" aria-label="Ariful Islam — view full profile">
           <div class="member-top">
             <div class="avatar av-1" aria-hidden="true">AI</div>
             <span class="member-status"><span class="pulse-dot"></span>Available for projects</span>
@@ -926,8 +1092,9 @@
           <p class="member-role">Lead Developer</p>
           <p class="member-bio">Plans the architecture and leads development end to end — turning ideas into fast, reliable products.</p>
           <ul class="member-skills"><li>React</li><li>Next.js</li><li>Node.js</li><li>TypeScript</li></ul>
-        </article>
-        <article class="member glass reveal d1">
+          <span class="member-go">View full profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="member glass reveal d1" href="#/team/tanvir-hasan" aria-label="Tanvir Hasan — view full profile">
           <div class="member-top">
             <div class="avatar av-2" aria-hidden="true">TH</div>
             <span class="member-status"><span class="pulse-dot"></span>Available for projects</span>
@@ -936,8 +1103,9 @@
           <p class="member-role">Frontend Developer</p>
           <p class="member-bio">Crafts the interfaces you see and touch — glass-smooth layouts, motion and 3D details on every screen.</p>
           <ul class="member-skills"><li>JavaScript</li><li>Tailwind CSS</li><li>Three.js</li><li>UI / UX</li></ul>
-        </article>
-        <article class="member glass reveal d2">
+          <span class="member-go">View full profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="member glass reveal d2" href="#/team/rakibul-islam" aria-label="Rakibul Islam — view full profile">
           <div class="member-top">
             <div class="avatar av-3" aria-hidden="true">RI</div>
             <span class="member-status"><span class="pulse-dot"></span>Available for projects</span>
@@ -946,7 +1114,8 @@
           <p class="member-role">Backend Developer</p>
           <p class="member-bio">Builds the engine behind the scenes — APIs, data and integrations that keep everything running smoothly.</p>
           <ul class="member-skills"><li>Node.js</li><li>REST APIs</li><li>Firebase</li><li>Databases</li></ul>
-        </article>
+          <span class="member-go">View full profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
@@ -1101,6 +1270,11 @@
   </section>
 </main>
 
+<!-- MEMBER PROFILE (route: #/team/<name>) -->
+<div id="profileView" hidden>
+  <div class="wrap" id="profileContent"></div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="foot glass">
@@ -1110,12 +1284,12 @@
       </a>
       <p>Websites &amp; web apps with a glass-smooth flow.</p>
       <nav class="foot-links" aria-label="Footer">
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
-        <a href="#team">Team</a>
-        <a href="#packages">Packages</a>
-        <a href="#contact">Contact</a>
+        <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Services</a>
+        <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/></svg>Work</a>
+        <a href="#process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><path d="M7.4 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h.6"/></svg>Process</a>
+        <a href="#team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 4.9a3.4 3.4 0 0 1 0 6.2M17.6 14.2A6.2 6.2 0 0 1 21.2 20"/></svg>Team</a>
+        <a href="#packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.2v9.6L12 21l8-4.2V7.2L12 3Z"/><path d="M4 7.2 12 11l8-3.8M12 11v10"/></svg>Packages</a>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>Contact</a>
       </nav>
     </div>
     <p class="foot-note">© <span id="year"></span> DharaDev — Web Development Agency. Crafted with glass, light &amp; code.</p>
@@ -1168,6 +1342,35 @@
   /* language: English / বাংলা */
   var lang = "en";
   var BN = {"Services": "সার্ভিস", "Work": "আমাদের কাজ", "Process": "প্রক্রিয়া", "Team": "টিম", "Packages": "প্যাকেজ", "FAQ": "জিজ্ঞাসা", "Start a project": "প্রজেক্ট শুরু করুন", "Start a project →": "প্রজেক্ট শুরু করুন →", "Web development agency": "ওয়েব ডেভেলপমেন্ট এজেন্সি", "We build websites that feel": "আমাদের ওয়েবসাইটগুলো মনে হয়", "alive.": "জীবন্ত।", "DharaDev designs and develops modern, fast, glass-smooth websites and web apps — beautiful on every screen, built with clean code, and made to turn visitors into customers.": "আধুনিক, দ্রুত, গ্লাসের মতো মসৃণ ওয়েবসাইট ও ওয়েব অ্যাপ ডিজাইন ও ডেভেলপ করে DharaDev — প্রতিটি স্ক্রিনে সুন্দর, পরিষ্কার কোডে তৈরি, আর ভিজিটরকে কাস্টমারে রূপান্তরের জন্য বানানো।", "Start your project": "আপনার প্রজেক্ট শুরু করুন", "See what we build": "আমরা যা বানাই দেখুন", "Responsive design": "রেসপন্সিভ ডিজাইন", "Fast loading": "দ্রুত লোডিং", "SEO-ready": "SEO-রেডি", "3D & motion": "3D ও মোশন", "Clean Code": "পরিষ্কার কোড", "Modern stack": "আধুনিক স্ট্যাক", "Blazing Fast": "অত্যন্ত দ্রুত", "Optimised builds": "অপ্টিমাইজড বিল্ড", "DD Workspace": "DD ওয়ার্কস্পেস", "Minimal PC setup": "মিনিমাল PC সেটআপ", "The DharaDev workspace": "DharaDev ওয়ার্কস্পেস", "Minimal PC setup · Design → Develop → Launch": "মিনিমাল PC সেটআপ · ডিজাইন → ডেভেলপ → লঞ্চ", "Drag to move ⟳": "ড্র্যাগ করে সরান ⟳", "3D PC setup — drag to move it, or use arrow keys": "3D PC সেটআপ — ড্র্যাগ করে সরান, অথবা অ্যারো কী ব্যবহার করুন", "Websites": "ওয়েবসাইট", "Web Apps": "ওয়েব অ্যাপ", "E-commerce": "ই-কমার্স", "UI / UX Design": "UI / UX ডিজাইন", "Landing Pages": "ল্যান্ডিং পেজ", "Dashboards": "ড্যাশবোর্ড", "3D Experiences": "3D অভিজ্ঞতা", "SEO & Speed": "SEO ও গতি", "Brand Sites": "ব্র্যান্ড সাইট", "Maintenance": "রক্ষণাবেক্ষণ", "Everything your brand needs": "ওয়েবে আপনার ব্র্যান্ডের", "on the web": "যা যা দরকার", "From a single landing page to a full web application — one team for design, development, and launch.": "একটি ল্যান্ডিং পেজ থেকে পূর্ণাঙ্গ ওয়েব অ্যাপ্লিকেশন পর্যন্ত — ডিজাইন, ডেভেলপমেন্ট ও লঞ্চের জন্য একটাই টিম।", "Web Development": "ওয়েব ডেভেলপমেন্ট", "Custom business websites that load fast, look premium, and work flawlessly on phones, tablets, and desktops.": "কাস্টম বিজনেস ওয়েবসাইট যা দ্রুত লোড হয়, দেখতে প্রিমিয়াম লাগে, আর ফোন, ট্যাবলেট ও ডেস্কটপে নিখুঁতভাবে চলে।", "Business sites": "বিজনেস সাইট", "Portfolios": "পোর্টফোলিও", "Company profiles": "কোম্পানি প্রোফাইল", "Interfaces people understand instantly — thoughtful layouts, glass-smooth visuals, and motion with purpose.": "মানুষ যাতে সঙ্গে সঙ্গে বুঝতে পারে এমন ইন্টারফেস — ভাবনাচিন্তা করা লেআউট, গ্লাসের মতো মসৃণ ভিজ্যুয়াল, আর উদ্দেশ্যপূর্ণ মোশন।", "Wireframes": "ওয়্যারফ্রেম", "Design systems": "ডিজাইন সিস্টেম", "Prototypes": "প্রোটোটাইপ", "Online stores with smooth product browsing, easy checkout, and everything you need to sell with confidence.": "মসৃণ প্রোডাক্ট ব্রাউজিং, সহজ চেকআউট, আর আত্মবিশ্বাসের সঙ্গে বিক্রির জন্য যা যা লাগে সবসহ অনলাইন স্টোর।", "Online stores": "অনলাইন স্টোর", "Payments": "পেমেন্ট", "Product pages": "প্রোডাক্ট পেজ", "Web Apps & Dashboards": "ওয়েব অ্যাপ ও ড্যাশবোর্ড", "Custom tools for your business — admin panels, booking systems, dashboards, and data-driven applications.": "আপনার ব্যবসার জন্য কাস্টম টুল — অ্যাডমিন প্যানেল, বুকিং সিস্টেম, ড্যাশবোর্ড আর ডেটা-ভিত্তিক অ্যাপ্লিকেশন।", "Booking systems": "বুকিং সিস্টেম", "Custom tools": "কাস্টম টুল", "Landing & Brand Sites": "ল্যান্ডিং ও ব্র্যান্ড সাইট", "High-impact pages for launches and campaigns — bold visuals, clear message, one strong call to action.": "লঞ্চ ও ক্যাম্পেইনের জন্য হাই-ইমপ্যাক্ট পেজ — সাহসী ভিজ্যুয়াল, স্পষ্ট বার্তা, একটি শক্তিশালী কল টু অ্যাকশন।", "Campaigns": "ক্যাম্পেইন", "Product launches": "প্রোডাক্ট লঞ্চ", "Events": "ইভেন্ট", "Care, SEO & Speed": "যত্ন, SEO ও গতি", "We keep your site fast, secure, and findable — updates, performance tuning, and search optimisation.": "আপনার সাইটকে দ্রুত, নিরাপদ ও সহজে খুঁজে পাওয়া যায় এমন রাখি — আপডেট, পারফরম্যান্স টিউনিং আর সার্চ অপ্টিমাইজেশনসহ।", "SEO basics": "SEO-র মূল বিষয়", "Performance": "পারফরম্যান্স", "What we build": "আমরা যা বানাই", "Project types we": "আমরা যেসব প্রজেক্ট", "craft": "বানাই", "Tap any card to see what goes into that kind of build — features, stack, and the experience we aim for.": "যেকোনো কার্ডে ট্যাপ করে দেখুন ওই ধরনের বিল্ডে কী কী থাকে — ফিচার, স্ট্যাক আর আমরা যে অভিজ্ঞতা দিতে চাই।", "All": "সবগুলো", "Website": "ওয়েবসাইট", "Web App": "ওয়েব অ্যাপ", "E-commerce Storefront": "ই-কমার্স স্টোরফ্রন্ট", "A complete online store: product catalogues with filters, a frictionless cart and checkout, order management, and pages tuned to convert browsers into buyers — on any device.": "একটি সম্পূর্ণ অনলাইন স্টোর: ফিল্টারসহ প্রোডাক্ট ক্যাটালগ, ঝামেলাহীন কার্ট ও চেকআউট, অর্ডার ম্যানেজমেন্ট, আর ব্রাউজারকে ক্রেতায় রূপান্তরের জন্য সাজানো পেজ — যেকোনো ডিভাইসে।", "Product catalogue,Cart & checkout,Payments,Order dashboard,Mobile-first": "প্রোডাক্ট ক্যাটালগ,কার্ট ও চেকআউট,পেমেন্ট,অর্ডার ড্যাশবোর্ড,মোবাইল-ফার্স্ট", "Catalogue, cart, checkout & orders — a store that sells while you sleep.": "ক্যাটালগ, কার্ট, চেকআউট ও অর্ডার — ঘুমের মধ্যেও বিক্রি চলা একটি স্টোর।", "SaaS Dashboard": "SaaS ড্যাশবোর্ড", "A data-rich admin experience: live charts, searchable tables, role-based access, and a glass interface that keeps complex information calm and readable.": "ডেটাসমৃদ্ধ অ্যাডমিন অভিজ্ঞতা: লাইভ চার্ট, সার্চ করা যায় এমন টেবিল, রোল-ভিত্তিক অ্যাক্সেস, আর জটিল তথ্যকে শান্ত ও পাঠযোগ্য রাখা গ্লাস ইন্টারফেস।", "Live charts,Data tables,User roles,Search & filters,Dark mode": "লাইভ চার্ট,ডেটা টেবিল,ইউজার রোল,সার্চ ও ফিল্টার,ডার্ক মোড", "Charts, tables and controls in a calm, glassy admin experience.": "শান্ত, গ্লাসি অ্যাডমিন অভিজ্ঞতায় চার্ট, টেবিল ও কন্ট্রোল।", "Restaurant & Café Site": "রেস্টুরেন্ট ও ক্যাফে সাইট", "A mouth-watering presence for food businesses: menus that update easily, photo-forward galleries, online reservations, and directions one tap away.": "খাবারের ব্যবসার জন্য মুখে জল আনা উপস্থিতি: সহজে আপডেট করা যায় এমন মেনু, ছবি-কেন্দ্রিক গ্যালারি, অনলাইন রিজার্ভেশন, আর এক ট্যাপেই দিকনির্দেশনা।", "Digital menu,Reservations,Gallery,Maps & contact,Fast photos": "ডিজিটাল মেনু,রিজার্ভেশন,গ্যালারি,ম্যাপ ও যোগাযোগ,দ্রুত ছবি", "Menus, gallery and reservations with appetite built in.": "ক্ষুধা জাগানো মেনু, গ্যালারি ও রিজার্ভেশন।", "Agency & Portfolio Site": "এজেন্সি ও পোর্টফোলিও সাইট", "A bold portfolio that shows work beautifully: case-study pages, smooth scroll motion, 3D touches, and a contact flow that makes enquiries effortless.": "আপনার কাজকে সুন্দরভাবে তুলে ধরা সাহসী পোর্টফোলিও: কেস-স্টাডি পেজ, মসৃণ স্ক্রল মোশন, 3D ছোঁয়া, আর সহজে জিজ্ঞাসা পাঠানোর কন্টাক্ট ফ্লো।", "Case studies,Scroll motion,3D elements,Contact flow,SEO-ready": "কেস স্টাডি,স্ক্রল মোশন,3D এলিমেন্ট,কন্টাক্ট ফ্লো,SEO-রেডি", "Case studies and motion that make your work unforgettable.": "কেস স্টাডি ও মোশন যা আপনার কাজকে অবিস্মরণীয় করে তোলে।", "Booking & Scheduling System": "বুকিং ও শিডিউলিং সিস্টেম", "Booking System": "বুকিং সিস্টেম", "Let customers book appointments, classes, or tables online — with live availability, confirmations, and a simple panel for your team to manage it all.": "কাস্টমারদের অনলাইনে অ্যাপয়েন্টমেন্ট, ক্লাস বা টেবিল বুক করতে দিন — লাইভ অ্যাভেইলেবিলিটি, কনফার্মেশন, আর আপনার টিমের জন্য সহজ প্যানেলসহ।", "Live availability,Confirmations,Team panel,Reminders,Payments": "লাইভ অ্যাভেইলেবিলিটি,কনফার্মেশন,টিম প্যানেল,রিমাইন্ডার,পেমেন্ট", "Appointments and reservations, handled automatically.": "অ্যাপয়েন্টমেন্ট ও রিজার্ভেশন, স্বয়ংক্রিয়ভাবে সামলানো।", "Fashion & Lifestyle Shop": "ফ্যাশন ও লাইফস্টাইল শপ", "An editorial shopping experience: lookbooks, size guides, wishlists, and product pages with rich imagery that still load in a blink.": "একটি এডিটোরিয়াল শপিং অভিজ্ঞতা: লুকবুক, সাইজ গাইড, উইশলিস্ট, আর সমৃদ্ধ ছবিসহ প্রোডাক্ট পেজ যা তবুও চোখের পলকে লোড হয়।", "Lookbooks,Wishlist,Size guides,Rich imagery,Fast checkout": "লুকবুক,উইশলিস্ট,সাইজ গাইড,সমৃদ্ধ ছবি,দ্রুত চেকআউট", "Editorial product pages with a checkout that glides.": "মসৃণ চেকআউটসহ এডিটোরিয়াল প্রোডাক্ট পেজ।", "From idea to launch,": "আইডিয়া থেকে লঞ্চ,", "in flow": "এক ছন্দে", "A clear, friendly process — you always know what is happening and what comes next.": "স্পষ্ট ও বন্ধুসুলভ প্রক্রিয়া — কী হচ্ছে আর এরপর কী আসছে, সবসময় জানতে পারবেন।", "Discover": "জানা-বোঝা", "We listen first — your goals, your customers, and what success looks like for this project.": "আমরা আগে শুনি — আপনার লক্ষ্য, আপনার কাস্টমার, আর এই প্রজেক্টে সাফল্য বলতে কী বোঝায়।", "Design": "ডিজাইন", "You see the look and feel early: layouts, colours, and motion, refined together until it feels right.": "লুক ও অনুভূতি আগেভাগেই দেখতে পাবেন: লেআউট, রং ও মোশন — ঠিক মনে না হওয়া পর্যন্ত একসঙ্গে পরিমার্জন করা হয়।", "Develop": "ডেভেলপ", "Clean, fast code brings the design to life — responsive, accessible, and tested on real devices.": "পরিষ্কার ও দ্রুত কোড ডিজাইনকে জীবন্ত করে — রেসপন্সিভ, অ্যাক্সেসিবল, আর আসল ডিভাইসে পরীক্ষিত।", "Launch & Grow": "লঞ্চ ও প্রবৃদ্ধি", "We ship, measure, and keep improving — updates, speed, and SEO support after go-live.": "আমরা শিপ করি, মাপি, আর উন্নত করতে থাকি — লাইভ হওয়ার পর আপডেট, গতি ও SEO সাপোর্টসহ।", "Why DharaDev": "কেন DharaDev", "Small team energy,": "ছোট টিমের প্রাণ,", "serious craft": "গুরুতর কারুকাজ", "Web Development Agency": "ওয়েব ডেভেলপমেন্ট এজেন্সি", "Built like a product, not a template": "টেমপ্লেট নয়, প্রোডাক্টের মতো তৈরি", "Every DharaDev site is designed around your brand and your customers — no copy-paste themes, no bloated page builders.": "প্রতিটি DharaDev সাইট আপনার ব্র্যান্ড ও কাস্টমারকে ঘিরে ডিজাইন করা — কপি-পেস্ট থিম নয়, ভারী পেজ বিল্ডারও নয়।", "Design that stands out": "আলাদা করে চোখে পড়া ডিজাইন", "Glass, motion and 3D used with taste — memorable, never gimmicky.": "রুচির সঙ্গে ব্যবহার করা গ্লাস, মোশন ও 3D — স্মরণীয়, কখনোই চটকদার নয়।", "Speed your visitors feel": "ভিজিটর যেই গতি অনুভব করবে", "Optimised images, lean code, and hosting-ready builds.": "অপ্টিমাইজড ছবি, হালকা কোড, আর হোস্টিং-রেডি বিল্ড।", "Clear communication": "স্পষ্ট যোগাযোগ", "Regular updates in plain language, from first sketch to launch day.": "সহজ ভাষায় নিয়মিত আপডেট, প্রথম স্কেচ থেকে লঞ্চের দিন পর্যন্ত।", "Our toolbox": "আমাদের টুলবক্স", "Modern, proven technology — chosen per project, never forced.": "আধুনিক ও প্রমাণিত প্রযুক্তি — প্রজেক্ট অনুযায়ী বেছে নেওয়া, কখনো জোর করে চাপানো নয়।", "Our Team": "আমাদের টিম", "The people behind the": "কোডের পেছনের", "code": "মানুষগুলো", "A small, focused team — design, frontend and backend under one roof, so your project moves fast and stays consistent.": "ছোট ও ফোকাসড একটি টিম — ডিজাইন, ফ্রন্টএন্ড ও ব্যাকএন্ড এক ছাদের নিচে, তাই আপনার প্রজেক্ট দ্রুত এগোয় আর ধারাবাহিক থাকে।", "Available for projects": "প্রজেক্ট নিতে প্রস্তুত", "Ariful Islam": "আরিফুল ইসলাম", "Lead Developer": "লিড ডেভেলপার", "Plans the architecture and leads development end to end — turning ideas into fast, reliable products.": "আর্কিটেকচার পরিকল্পনা করে শুরু থেকে শেষ পর্যন্ত ডেভেলপমেন্টের নেতৃত্ব দেন — আইডিয়াকে দ্রুত ও নির্ভরযোগ্য প্রোডাক্টে রূপ দেন।", "Tanvir Hasan": "তানভীর হাসান", "Frontend Developer": "ফ্রন্টএন্ড ডেভেলপার", "Crafts the interfaces you see and touch — glass-smooth layouts, motion and 3D details on every screen.": "আপনি যা দেখেন ও ছোঁন সেই ইন্টারফেস বানান — প্রতিটি স্ক্রিনে গ্লাসের মতো মসৃণ লেআউট, মোশন ও 3D ডিটেইল।", "Rakibul Islam": "রাকিবুল ইসলাম", "Backend Developer": "ব্যাকএন্ড ডেভেলপার", "Builds the engine behind the scenes — APIs, data and integrations that keep everything running smoothly.": "পর্দার পেছনের ইঞ্জিন বানান — API, ডেটা ও ইন্টিগ্রেশন যা সবকিছু মসৃণভাবে চালু রাখে।", "Databases": "ডেটাবেস", "Pick a starting point,": "একটি শুরু বেছে নিন,", "we tailor the rest": "বাকিটা আমরা সাজিয়ে দেব", "Every project gets a custom quote after a short conversation — these packages show how engagements usually begin.": "ছোট্ট একটি আলোচনার পর প্রতিটি প্রজেক্টের জন্য কাস্টম কোট দেওয়া হয় — এই প্যাকেজগুলো দেখায় কাজ সাধারণত কীভাবে শুরু হয়।", "Launch": "লঞ্চ", "For new businesses that need a sharp online presence, fast.": "নতুন ব্যবসার জন্য, যাদের দ্রুত একটি ধারালো অনলাইন উপস্থিতি দরকার।", "Up to 5 custom pages": "সর্বোচ্চ ৫টি কাস্টম পেজ", "Mobile-first responsive design": "মোবাইল-ফার্স্ট রেসপন্সিভ ডিজাইন", "Contact form & maps": "কন্টাক্ট ফর্ম ও ম্যাপ", "Basic SEO setup": "বেসিক SEO সেটআপ", "Start with Launch": "লঞ্চ দিয়ে শুরু করুন", "Most popular": "সবচেয়ে জনপ্রিয়", "Growth": "গ্রোথ", "For brands ready to sell, book, and grow online.": "যেসব ব্র্যান্ড অনলাইনে বিক্রি, বুকিং ও প্রবৃদ্ধির জন্য প্রস্তুত।", "Everything in Launch": "লঞ্চের সবকিছু", "E-commerce or booking system": "ই-কমার্স বা বুকিং সিস্টেম", "Motion & 3D touches": "মোশন ও 3D ছোঁয়া", "Analytics & speed tuning": "অ্যানালিটিক্স ও গতি টিউনিং", "Launch support": "লঞ্চ সাপোর্ট", "Start with Growth": "গ্রোথ দিয়ে শুরু করুন", "Custom": "কাস্টম", "For web apps, dashboards, and ideas that don't fit a box.": "ওয়েব অ্যাপ, ড্যাশবোর্ড আর বাক্সে না-ধরা আইডিয়ার জন্য।", "Custom web application": "কাস্টম ওয়েব অ্যাপ্লিকেশন", "Dashboards & admin panels": "ড্যাশবোর্ড ও অ্যাডমিন প্যানেল", "API & third-party integrations": "API ও থার্ড-পার্টি ইন্টিগ্রেশন", "Ongoing development partner": "চলমান ডেভেলপমেন্ট পার্টনার", "Start with Custom": "কাস্টম দিয়ে শুরু করুন", "Questions,": "প্রশ্নের", "answered": "উত্তর", "How long does a website take?": "কতদিনে একটি ওয়েবসাইট তৈরি হয়?", "A focused business site typically takes a few weeks from design approval; stores and web apps take longer depending on features. You'll get a clear timeline with your quote — and updates at every step.": "ডিজাইন অনুমোদনের পর একটি ফোকাসড বিজনেস সাইট সাধারণত কয়েক সপ্তাহে হয়; ফিচারের উপর নির্ভর করে স্টোর ও ওয়েব অ্যাপে বেশি সময় লাগে। কোটের সঙ্গেই স্পষ্ট টাইমলাইন পাবেন — আর প্রতিটি ধাপে আপডেটও।", "What do you need from me to start?": "শুরু করতে আমার কাছ থেকে কী লাগবে?", "Just your goals and any existing brand material — logo, colours, photos, text. Don't have them yet? We can help shape the content and look together during the design phase.": "শুধু আপনার লক্ষ্য আর বিদ্যমান ব্র্যান্ড উপকরণ — লোগো, রং, ছবি, লেখা। এখনো না থাকলে ডিজাইন পর্বে কন্টেন্ট ও লুক একসঙ্গে গড়তে সাহায্য করতে পারি।", "Can you redesign my existing website?": "আমার বিদ্যমান ওয়েবসাইট কি রিডিজাইন করতে পারবেন?", "Yes. We audit what's working, keep what your customers love, and rebuild the rest with a modern design, faster load times, and a structure that's easier to grow.": "হ্যাঁ। যা কাজ করছে তা যাচাই করি, কাস্টমার যা ভালোবাসে তা রাখি, আর বাকিটা আধুনিক ডিজাইন, দ্রুত লোড টাইম ও সহজে বাড়ানো যায় এমন কাঠামো দিয়ে নতুন করে বানাই।", "Do you help after launch?": "লঞ্চের পর কি সাহায্য করেন?", "Absolutely — updates, new pages, speed and SEO tuning, and small improvements are all available as ongoing care, so your site keeps getting better after go-live.": "অবশ্যই — আপডেট, নতুন পেজ, গতি ও SEO টিউনিং, আর ছোটখাটো উন্নতি চলমান যত্ন হিসেবে পাওয়া যায়, যাতে লাইভ হওয়ার পরও আপনার সাইট আরও ভালো হতে থাকে।", "Let's build something": "চলুন", "beautiful": "সুন্দর কিছু", "together.": "বানাই।", "Tell us about your project using the brief builder — it creates a tidy summary you can copy and send to the DharaDev team through your usual channel.": "ব্রিফ বিল্ডার দিয়ে আপনার প্রজেক্টের কথা জানান — এটি একটি গোছানো সারসংক্ষেপ তৈরি করে যা কপি করে আপনার পরিচিত মাধ্যমে DharaDev টিমকে পাঠাতে পারবেন।", "Free first consultation": "প্রথম পরামর্শ ফ্রি", "We reply with honest next steps": "আমরা সৎ পরবর্তী পদক্ষেপসহ উত্তর দিই", "Clear timeline & quote": "স্পষ্ট টাইমলাইন ও কোট", "No surprises, no hidden extras": "কোনো চমক নয়, লুকানো খরচও নয়", "Support after launch": "লঞ্চের পর সাপোর্ট", "Care plans for updates & growth": "আপডেট ও প্রবৃদ্ধির জন্য কেয়ার প্ল্যান", "Project brief builder": "প্রজেক্ট ব্রিফ বিল্ডার", "Fill this in and generate a ready-to-send brief.": "এটি পূরণ করে পাঠানোর মতো ব্রিফ তৈরি করুন।", "Your name": "আপনার নাম", "Project type": "প্রজেক্টের ধরন", "Business website": "বিজনেস ওয়েবসাইট", "E-commerce store": "ই-কমার্স স্টোর", "Web app / dashboard": "ওয়েব অ্যাপ / ড্যাশবোর্ড", "Landing page": "ল্যান্ডিং পেজ", "Redesign existing site": "বিদ্যমান সাইট রিডিজাইন", "Something else": "অন্য কিছু", "Package": "প্যাকেজ", "Not sure yet": "এখনো নিশ্চিত নই", "Timeline": "টাইমলাইন", "Flexible": "নমনীয়", "As soon as possible": "যত তাড়াতাড়ি সম্ভব", "Within a month": "এক মাসের মধ্যে", "1–3 months": "১–৩ মাস", "About your project": "আপনার প্রজেক্ট সম্পর্কে", "Generate my brief": "আমার ব্রিফ তৈরি করুন", "Copy brief": "ব্রিফ কপি করুন", "Websites & web apps with a glass-smooth flow.": "গ্লাসের মতো মসৃণ ছন্দে ওয়েবসাইট ও ওয়েব অ্যাপ।", "Contact": "যোগাযোগ", "DharaDev — Web Development Agency. Crafted with glass, light & code.": "DharaDev — ওয়েব ডেভেলপমেন্ট এজেন্সি। গ্লাস, আলো ও কোড দিয়ে তৈরি।", "Project": "প্রজেক্ট", "Build something like this": "এমন কিছু বানান", "Main": "প্রধান", "DharaDev home": "DharaDev হোম", "Toggle light and dark mode": "লাইট ও ডার্ক মোড বদলান", "Open menu": "মেনু খুলুন", "Interactive 3D minimal PC setup on a desk, with the DharaDev website scrolling on the monitor, alternating with the DD logo": "ডেস্কে মিনিমাল PC সেটআপের ইন্টারঅ্যাক্টিভ 3D, মনিটরে DharaDev ওয়েবসাইট স্ক্রল হচ্ছে, পালাক্রমে DD লোগোও দেখা যাচ্ছে", "Filter project types": "প্রজেক্টের ধরন ফিল্টার করুন", "DharaDev logo": "DharaDev লোগো", "Footer": "ফুটার", "Close details": "বিবরণ বন্ধ করুন", "e.g. Alex Rahman": "যেমন: Alex Rahman", "What are you building? Who is it for? Any must-have features?": "আপনি কী বানাচ্ছেন? কার জন্য? অবশ্যই থাকতে হবে এমন ফিচার আছে কি?"};
+  BN["More projects"] = "আরো প্রজেক্ট দেখুন";
+  BN["Show less"] = "কম দেখুন";
+  BN["View full profile"] = "সম্পূর্ণ প্রোফাইল দেখুন";
+  BN["Ariful Islam — view full profile"] = "আরিফুল ইসলাম — সম্পূর্ণ প্রোফাইল দেখুন";
+  BN["Tanvir Hasan — view full profile"] = "তানভীর হাসান — সম্পূর্ণ প্রোফাইল দেখুন";
+  BN["Rakibul Islam — view full profile"] = "রাকিবুল ইসলাম — সম্পূর্ণ প্রোফাইল দেখুন";
+  BN["Tap a profile to see their full details and projects."] = "সম্পূর্ণ বিবরণ ও প্রজেক্ট দেখতে প্রোফাইলে ট্যাপ করুন।";
+  BN["A small, focused team — design, frontend and backend under one roof, so your project moves fast and stays consistent. Tap a profile to see their full details and projects."] =
+    "ছোট ও ফোকাসড একটি টিম — ডিজাইন, ফ্রন্টএন্ড ও ব্যাকএন্ড এক ছাদের নিচে, তাই আপনার প্রজেক্ট দ্রুত এগোয় আর ধারাবাহিক থাকে। সম্পূর্ণ বিবরণ ও প্রজেক্ট দেখতে প্রোফাইলে ট্যাপ করুন।";
+
+  /* motion-graphics icons: stroke-draw setup + 1.6s click play */
+  function setupMotionIcons(scope){
+    (scope || document).querySelectorAll("svg:not(.ice-art)").forEach(function(svg){
+      svg.classList.add("m-ico");
+      svg.querySelectorAll("path,circle,rect,line,polyline").forEach(function(el){
+        el.setAttribute("pathLength", "100");
+      });
+    });
+  }
+  setupMotionIcons(document);
+  document.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("button,a") : null;
+    if (!t || !t.querySelector("svg")) return;
+    t.classList.remove("icon-play");
+    void t.offsetWidth;
+    t.classList.add("icon-play");
+    setTimeout(function(){ t.classList.remove("icon-play"); }, 1650);
+  });
+
   var textNodes = [], attrNodes = [];
   (function collectText(){
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
@@ -1249,19 +1452,57 @@
     });
   }
 
-  /* showcase filter */
+  /* showcase: 2x2 (4 projects) first, the rest behind the More button */
   var filterBtns = document.querySelectorAll(".filter-btn");
   var workCards = document.querySelectorAll(".work");
+  var workFilter = "all", workExpanded = false;
+  var workMoreWrap = document.getElementById("workMoreWrap");
+  var workMoreBtn = document.getElementById("workMoreBtn");
+  var workMoreLabel = document.getElementById("workMoreLabel");
+  function updateWorkLabel(){
+    workMoreLabel.textContent = workExpanded
+      ? (lang === "bn" ? BN["Show less"] : "Show less")
+      : (lang === "bn" ? BN["More projects"] : "More projects");
+    workMoreBtn.setAttribute("aria-expanded", workExpanded ? "true" : "false");
+    workMoreBtn.classList.toggle("expanded", workExpanded);
+  }
+  function renderWork(animateNew){
+    var matching = [];
+    workCards.forEach(function(card){
+      if (workFilter === "all" || card.getAttribute("data-cat") === workFilter) matching.push(card);
+    });
+    workCards.forEach(function(card){
+      var idx = matching.indexOf(card);
+      var show = idx !== -1 && (workExpanded || idx < 4);
+      var wasHidden = card.classList.contains("hide");
+      card.classList.toggle("hide", !show);
+      if (show && wasHidden && animateNew && !reduced){
+        card.classList.remove("card-in");
+        void card.offsetWidth;
+        card.style.animationDelay = (Math.max(0, idx - 4) * 0.09) + "s";
+        card.classList.add("card-in");
+      }
+    });
+    workMoreWrap.hidden = matching.length <= 4;
+    updateWorkLabel();
+  }
   filterBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
       filterBtns.forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
-      var f = btn.getAttribute("data-filter");
-      workCards.forEach(function(card){
-        card.classList.toggle("hide", f !== "all" && card.getAttribute("data-cat") !== f);
-      });
+      workFilter = btn.getAttribute("data-filter");
+      workExpanded = false;
+      renderWork(true);
     });
   });
+  workMoreBtn.addEventListener("click", function(){
+    workExpanded = !workExpanded;
+    renderWork(true);
+    if (!workExpanded){
+      document.getElementById("workGrid").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+    }
+  });
+  renderWork(false);
 
   /* modal */
   var modalBack = document.getElementById("modalBack");
@@ -1283,6 +1524,254 @@
   document.getElementById("modalCta").addEventListener("click", closeModal);
   modalBack.addEventListener("click", function(e){ if (e.target === modalBack) closeModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+
+  /* ---------- team member profile pages (#/team/<name>) ---------- */
+  var MEMBERS = {
+    "ariful-islam": {
+      name:"Ariful Islam", initials:"AI", av:"av-1", cover:"cover-1",
+      role:{en:"Lead Developer", bn:"লিড ডেভেলপার"},
+      tagline:{en:"Turns ideas into fast, reliable products — architecture to launch.",
+               bn:"আইডিয়াকে দ্রুত ও নির্ভরযোগ্য প্রোডাক্টে রূপ দেন — আর্কিটেকচার থেকে লঞ্চ পর্যন্ত।"},
+      about:[
+        {en:"Ariful leads development at DharaDev end to end. He plans the architecture of every build, chooses the right stack for the job, and keeps the whole team moving in one clear direction — so projects ship on time without cutting corners.",
+         bn:"আরিফুল DharaDev-এ শুরু থেকে শেষ পর্যন্ত ডেভেলপমেন্টের নেতৃত্ব দেন। প্রতিটি বিল্ডের আর্কিটেকচার পরিকল্পনা করেন, কাজের জন্য সঠিক স্ট্যাক বেছে নেন, আর পুরো টিমকে একটি স্পষ্ট দিকে এগিয়ে রাখেন — যাতে প্রজেক্ট সময়মতো, কোনো আপস ছাড়াই লঞ্চ হয়।"},
+        {en:"His focus is clean, maintainable code and products that stay fast as they grow — from the first landing page to a full store or dashboard.",
+         bn:"তার মনোযোগ পরিষ্কার ও রক্ষণাবেক্ষণযোগ্য কোডে, আর এমন প্রোডাক্টে যা বড় হওয়ার সঙ্গে সঙ্গে দ্রুতই থাকে — প্রথম ল্যান্ডিং পেজ থেকে পূর্ণাঙ্গ স্টোর বা ড্যাশবোর্ড পর্যন্ত।"}
+      ],
+      focus:[
+        {en:"Project architecture & technical planning", bn:"প্রজেক্ট আর্কিটেকচার ও টেকনিক্যাল পরিকল্পনা"},
+        {en:"React / Next.js application development", bn:"React / Next.js অ্যাপ্লিকেশন ডেভেলপমেন্ট"},
+        {en:"Performance, SEO & launch readiness", bn:"পারফরম্যান্স, SEO ও লঞ্চ প্রস্তুতি"}
+      ],
+      skills:[["React",95],["Next.js",92],["Node.js",88],["TypeScript",90]],
+      projects:[
+        [0,{en:"Lead developer — store architecture & checkout", bn:"লিড ডেভেলপার — স্টোর আর্কিটেকচার ও চেকআউট"}],
+        [1,{en:"Lead developer — app structure & data flow", bn:"লিড ডেভেলপার — অ্যাপ কাঠামো ও ডেটা ফ্লো"}],
+        [4,{en:"Lead developer — booking logic & team panel", bn:"লিড ডেভেলপার — বুকিং লজিক ও টিম প্যানেল"}],
+        [3,{en:"Technical lead — performance & SEO", bn:"টেকনিক্যাল লিড — পারফরম্যান্স ও SEO"}]
+      ]
+    },
+    "tanvir-hasan": {
+      name:"Tanvir Hasan", initials:"TH", av:"av-2", cover:"cover-2",
+      role:{en:"Frontend Developer", bn:"ফ্রন্টএন্ড ডেভেলপার"},
+      tagline:{en:"Crafts the interfaces you see and touch — glass, motion and 3D.",
+               bn:"আপনি যা দেখেন ও ছোঁন সেই ইন্টারফেস বানান — গ্লাস, মোশন ও 3D।"},
+      about:[
+        {en:"Tanvir builds everything the visitor sees and touches at DharaDev. Glass-smooth layouts, purposeful motion and interactive 3D details are his signature — always tuned so the site still loads in a blink on any phone.",
+         bn:"DharaDev-এ ভিজিটর যা দেখে ও ছোঁয়, সবই তানভীর বানান। গ্লাসের মতো মসৃণ লেআউট, উদ্দেশ্যপূর্ণ মোশন আর ইন্টারঅ্যাক্টিভ 3D ডিটেইল তার পরিচয় — সবসময় এমনভাবে সাজানো যাতে যেকোনো ফোনেও সাইট চোখের পলকে লোড হয়।"},
+        {en:"He works closely on UI/UX too, making sure every screen is easy to understand the first time someone lands on it.",
+         bn:"UI/UX নিয়েও তিনি ঘনিষ্ঠভাবে কাজ করেন, যাতে কেউ প্রথমবার এলেই প্রতিটি স্ক্রিন সহজে বুঝতে পারে।"}
+      ],
+      focus:[
+        {en:"Responsive UI development, mobile-first", bn:"রেসপন্সিভ UI ডেভেলপমেন্ট, মোবাইল-ফার্স্ট"},
+        {en:"Motion design & micro-interactions", bn:"মোশন ডিজাইন ও মাইক্রো-ইন্টারঅ্যাকশন"},
+        {en:"Three.js 3D scenes & visual details", bn:"Three.js 3D সিন ও ভিজ্যুয়াল ডিটেইল"}
+      ],
+      skills:[["JavaScript",94],["Tailwind CSS",92],["Three.js",86],["UI / UX",88]],
+      projects:[
+        [3,{en:"Frontend — scroll motion & 3D touches", bn:"ফ্রন্টএন্ড — স্ক্রল মোশন ও 3D ছোঁয়া"}],
+        [5,{en:"Frontend — editorial product pages", bn:"ফ্রন্টএন্ড — এডিটোরিয়াল প্রোডাক্ট পেজ"}],
+        [2,{en:"Frontend — menu, gallery & reservations UI", bn:"ফ্রন্টএন্ড — মেনু, গ্যালারি ও রিজার্ভেশন UI"}],
+        [0,{en:"Frontend — catalogue & product browsing", bn:"ফ্রন্টএন্ড — ক্যাটালগ ও প্রোডাক্ট ব্রাউজিং"}]
+      ]
+    },
+    "rakibul-islam": {
+      name:"Rakibul Islam", initials:"RI", av:"av-3", cover:"cover-3",
+      role:{en:"Backend Developer", bn:"ব্যাকএন্ড ডেভেলপার"},
+      tagline:{en:"Builds the engine behind the scenes — APIs, data and integrations.",
+               bn:"পর্দার পেছনের ইঞ্জিন বানান — API, ডেটা ও ইন্টিগ্রেশন।"},
+      about:[
+        {en:"Rakibul builds the engine behind every DharaDev product — the APIs, databases and integrations that keep orders, bookings and dashboards running smoothly and securely.",
+         bn:"প্রতিটি DharaDev প্রোডাক্টের পেছনের ইঞ্জিন রাকিবুল বানান — API, ডেটাবেস ও ইন্টিগ্রেশন যা অর্ডার, বুকিং ও ড্যাশবোর্ড মসৃণ ও নিরাপদে চালু রাখে।"},
+        {en:"Payments, notifications, third-party services — if it needs to talk to another system, he wires it up and makes sure it never drops a beat.",
+         bn:"পেমেন্ট, নোটিফিকেশন, থার্ড-পার্টি সার্ভিস — অন্য সিস্টেমের সঙ্গে কথা বলতে হলেই তিনি সংযোগ তৈরি করেন আর নিশ্চিত করেন যাতে কখনো ছন্দপতন না হয়।"}
+      ],
+      focus:[
+        {en:"REST APIs & server-side logic", bn:"REST API ও সার্ভার-সাইড লজিক"},
+        {en:"Databases, auth & data security", bn:"ডেটাবেস, অথ ও ডেটা নিরাপত্তা"},
+        {en:"Payments & third-party integrations", bn:"পেমেন্ট ও থার্ড-পার্টি ইন্টিগ্রেশন"}
+      ],
+      skills:[["Node.js",93],["REST APIs",95],["Firebase",89],["Databases",90]],
+      projects:[
+        [1,{en:"Backend — APIs, roles & live data", bn:"ব্যাকএন্ড — API, রোল ও লাইভ ডেটা"}],
+        [4,{en:"Backend — availability, confirmations & reminders", bn:"ব্যাকএন্ড — অ্যাভেইলেবিলিটি, কনফার্মেশন ও রিমাইন্ডার"}],
+        [0,{en:"Backend — orders, payments & inventory", bn:"ব্যাকএন্ড — অর্ডার, পেমেন্ট ও ইনভেন্টরি"}],
+        [5,{en:"Backend — wishlist, checkout & order flow", bn:"ব্যাকএন্ড — উইশলিস্ট, চেকআউট ও অর্ডার ফ্লো"}]
+      ]
+    }
+  };
+  var profileView = document.getElementById("profileView");
+  var profileContent = document.getElementById("profileContent");
+  var mainEl = document.querySelector("main");
+  var currentProfile = null;
+  function L(obj){ return lang === "bn" ? obj.bn : obj.en; }
+  var ICO = {
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+    link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>',
+    arrow:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  };
+  function renderProfile(slug){
+    var m = MEMBERS[slug];
+    var bn = lang === "bn";
+    var name = bn && BN[m.name] ? BN[m.name] : m.name;
+    var projectsHtml = m.projects.map(function(pr){
+      var card = workCards[pr[0]];
+      var mock = card.querySelector(".mock").outerHTML;
+      return '<button class="pp-card glass" type="button" data-work-index="' + pr[0] + '">' +
+        mock +
+        '<span class="work-meta"><span><h3>' + card.getAttribute("data-title") + '</h3>' +
+        '<p>' + card.querySelector(".work-meta p").textContent + '</p></span>' +
+        '<span class="work-tag">' + card.getAttribute("data-tag") + '</span></span>' +
+        '<span class="pp-role">' + ICO.user + L(pr[1]) + '</span></button>';
+    }).join("");
+    var othersHtml = Object.keys(MEMBERS).filter(function(k){ return k !== slug; }).map(function(k){
+      var o = MEMBERS[k];
+      var oName = bn && BN[o.name] ? BN[o.name] : o.name;
+      return '<a href="#/team/' + k + '"><span class="mini-av ' + o.av + '">' + o.initials + '</span>' +
+        '<span>' + oName + '<small>' + L(o.role) + '</small></span></a>';
+    }).join("");
+    profileContent.innerHTML =
+      '<a class="profile-back" href="#team">' + ICO.back + (bn ? "টিমে ফিরে যান" : "Back to team") + '</a>' +
+      '<article class="profile-hero glass">' +
+        '<div class="profile-cover ' + m.cover + '" aria-hidden="true"></div>' +
+        '<div class="profile-head">' +
+          '<div class="profile-avatar ' + m.av + '" aria-hidden="true">' + m.initials + '</div>' +
+          '<div class="profile-id">' +
+            '<span class="member-status"><span class="pulse-dot"></span>' +
+              (bn ? BN["Available for projects"] : "Available for projects") + '</span>' +
+            '<h1 tabindex="-1">' + name + '</h1>' +
+            '<p class="profile-role">' + L(m.role) + ' · DharaDev</p>' +
+            '<span class="profile-url">' + ICO.link + 'dharadev / ' + slug + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</article>' +
+      '<div class="profile-grid">' +
+        '<article class="profile-card glass">' +
+          '<h2>' + (bn ? "সম্পর্কে" : "About") + '</h2>' +
+          '<p><strong>' + L(m.tagline) + '</strong></p>' +
+          m.about.map(function(a){ return '<p>' + L(a) + '</p>'; }).join("") +
+          '<ul class="focus-list">' + m.focus.map(function(f){
+            return '<li><span class="tick">' + ICO.check + '</span><span>' + L(f) + '</span></li>';
+          }).join("") + '</ul>' +
+        '</article>' +
+        '<article class="profile-card glass">' +
+          '<h2>' + (bn ? "দক্ষতা" : "Skills") + '</h2>' +
+          '<div class="skill-bars">' + m.skills.map(function(sk){
+            var label = bn && BN[sk[0]] ? BN[sk[0]] : sk[0];
+            return '<div><div class="skill-bar-top"><span>' + label + '</span><span>' + sk[1] + '%</span></div>' +
+              '<div class="skill-track"><div class="skill-fill" data-w="' + sk[1] + '"></div></div></div>';
+          }).join("") + '</div>' +
+          '<ul class="member-skills" style="margin-top:24px">' + m.skills.map(function(sk){
+            return '<li>' + (bn && BN[sk[0]] ? BN[sk[0]] : sk[0]) + '</li>';
+          }).join("") + '</ul>' +
+        '</article>' +
+      '</div>' +
+      '<section class="profile-projects" style="padding:0">' +
+        '<span class="kicker">' + (bn ? "প্রজেক্ট" : "Projects") + '</span>' +
+        '<h2>' + (bn ? name + " যেসব প্রজেক্টে কাজ করেছেন" : "Projects " + name.split(" ")[0] + " worked on") + '</h2>' +
+        '<p>' + (bn ? "যেকোনো প্রজেক্টে ট্যাপ করে বিস্তারিত দেখুন — ফিচার, স্ট্যাক ও অভিজ্ঞতা।"
+                    : "Tap any project to see the details — features, stack and the experience.") + '</p>' +
+        '<div class="pp-grid">' + projectsHtml + '</div>' +
+      '</section>' +
+      '<article class="profile-cta glass">' +
+        '<div><h2>' + (bn ? name + "-এর সঙ্গে প্রজেক্ট শুরু করবেন?" : "Start a project with " + name.split(" ")[0] + "?") + '</h2>' +
+        '<p>' + (bn ? "আপনার আইডিয়ার কথা জানান — DharaDev টিম সঠিক মানুষকে সঠিক কাজে বসিয়ে দেবে।"
+                    : "Tell us about your idea — the DharaDev team will put the right person on the right work.") + '</p></div>' +
+        '<a class="btn btn-primary" href="#contact">' + (bn ? BN["Start your project"] : "Start your project") + ICO.arrow + '</a>' +
+      '</article>' +
+      '<div class="profile-others" aria-label="' + (bn ? "অন্য টিম মেম্বার" : "Other team members") + '">' + othersHtml + '</div>';
+    setupMotionIcons(profileContent);
+    profileContent.querySelectorAll(".pp-card").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        openModal(workCards[parseInt(btn.getAttribute("data-work-index"), 10)]);
+      });
+    });
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        profileContent.querySelectorAll(".skill-fill").forEach(function(fill){
+          fill.style.width = fill.getAttribute("data-w") + "%";
+        });
+      });
+    });
+    document.title = name + " — " + L(m.role) + " · DharaDev";
+  }
+  function openProfile(slug, focusIt){
+    currentProfile = slug;
+    mainEl.style.display = "none";
+    profileView.hidden = false;
+    renderProfile(slug);
+    try { window.scrollTo({top:0, left:0, behavior:"instant"}); } catch(e){ window.scrollTo(0, 0); }
+    if (focusIt){
+      var h = profileContent.querySelector("h1");
+      if (h) h.focus({preventScroll:true});
+    }
+  }
+  function closeProfile(){
+    if (!currentProfile) return;
+    currentProfile = null;
+    profileView.hidden = true;
+    mainEl.style.display = "";
+    document.title = lang === "bn" ? "DharaDev — ওয়েব ডেভেলপমেন্ট এজেন্সি" : "DharaDev — Web Development Agency";
+  }
+  function route(initial){
+    var match = location.hash.match(/^#\/team\/([\w-]+)$/);
+    if (match && MEMBERS[match[1]]){
+      if (currentProfile !== match[1]) openProfile(match[1], !initial);
+      return;
+    }
+    if (initial) return;
+    var wasProfile = !!currentProfile;
+    closeProfile();
+    if (wasProfile){
+      var id = location.hash.replace("#", "");
+      var target = id && id !== "top" ? document.getElementById(id) : null;
+      if (target) target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+      else window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+    }
+  }
+  window.addEventListener("hashchange", function(){ route(false); });
+  window.addEventListener("popstate", function(){ route(false); });
+  route(true);
+
+  /* Open profiles directly on click instead of relying on the browser's
+     default fragment navigation — some in-app webviews swallow or reload
+     hash links, which made team cards look dead. The hash is still updated
+     (best effort) so the profile URL stays shareable and Back works. */
+  function setHash(hash){
+    try { history.pushState(null, "", hash); }
+    catch(e){ try { location.hash = hash; } catch(e2){} }
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    var match = href.match(/^#\/team\/([\w-]+)$/);
+    if (match && MEMBERS[match[1]]){
+      e.preventDefault();
+      setHash(href);
+      openProfile(match[1], true);
+      return;
+    }
+    if (currentProfile && href.charAt(1) !== "/"){
+      /* leaving a profile via Back / nav / footer / CTA */
+      e.preventDefault();
+      setHash(href);
+      closeProfile();
+      var id = href.replace("#", "");
+      requestAnimationFrame(function(){
+        var target = id && id !== "top" ? document.getElementById(id) : null;
+        if (target) target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+        else window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+      });
+    }
+  });
+  /* keep dynamic labels + open profile in sync with the language toggle */
+  document.getElementById("langBtn").addEventListener("click", function(){
+    updateWorkLabel();
+    if (currentProfile) renderProfile(currentProfile);
+  });
 
   /* FAQ accordion */
   document.querySelectorAll(".faq-item").forEach(function(item){
